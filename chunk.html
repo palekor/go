@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Chunk to Paragraph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Lilita+One&family=Special+Elite&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: playful classroom poster, loud and warm, bilingual guidance in one short line.
+IDEA: the QK "Structures" poster turned into a working writing workshop: a toolbox of fruit-colored connector cards and a staircase from chunk to paragraph.
+PICTURE: the staircase itself — five steps that grow from a chunk to a confident paragraph.
+COLOUR and TYPE: lilac-magenta ground, deep plum panels, the nine fruit cards; Alfa Slab One titles, Anton step words, Lilita ribbons, Special Elite notebook, Nunito body.
+LAYOUT: header + staircase, toolbox, five stations stacked, each a plum panel with its own tilted ribbon.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#d98af0,#2a0731);--ink:light-dark(#2a0530,#fbeaff);--soft:light-dark(#4a1252,#e7c4f0);--plum:#4b0a52;--plum2:#5e1266;--pink:#f9b9f6;--paper:#fff;--ok:#0f8a4a;--bad:#c0162e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button,.btn{font:800 15px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:14px;border:0;cursor:pointer;background:var(--pink);color:#3a0640;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ffe94d;outline-offset:2px}
+button.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+button.go{background:#ffe94d}
+textarea,input[type=text]{width:100%;font:16px/1.5 Nunito,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #c9a0d2;background:#fff;color:#2a0530}
+textarea{min-height:80px;resize:vertical}
+/* header */
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.title-card{background:#fff;color:#4b0a52;border-radius:28px;padding:22px 26px;box-shadow:0 10px 0 #b45fcf}
+.title-card h1{font-size:clamp(32px,5vw,52px)}
+.title-card p{margin:10px 0 0;color:#5e1266;font-weight:700}
+.es{font-style:italic;opacity:.85;font-weight:600}
+.huge{font-family:"Alfa Slab One",serif;font-size:clamp(44px,8vw,92px);color:var(--plum);text-shadow:0 0 18px #f9b9f6,0 0 4px #fff;margin:18px 0 6px;line-height:1}
+:root[data-theme=dark] .huge{color:#f9b9f6;text-shadow:0 0 22px #b03ac4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .huge{color:#f9b9f6;text-shadow:0 0 22px #b03ac4}}
+.meter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-weight:800}
+.stars{background:var(--plum);color:#ffe94d;border-radius:999px;padding:8px 16px;font-family:"Lilita One";font-size:20px}
+/* staircase */
+.stairs{display:grid;gap:8px}
+.step{background:var(--plum);color:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 6px 0 #2c0431;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.step b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;color:var(--pink);letter-spacing:.5px}
+.step span{font-size:15px}.step mark{background:none;color:#ffe94d;font-weight:800}
+.step:nth-child(1){width:46%}.step:nth-child(2){width:60%}.step:nth-child(3){width:74%}.step:nth-child(4){width:88%}.step:nth-child(5){width:100%}
+.nav{display:flex;gap:8px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.nav a{background:var(--plum);color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+.nav a:hover{background:#7a1a84}
+/* ribbons + panels */
+.ribbon{display:inline-block;font-family:"Lilita One",sans-serif;font-size:clamp(24px,3.4vw,34px);color:#fff;padding:6px 22px 8px;transform:rotate(-3deg);border-radius:6px;box-shadow:6px 6px 0 rgba(0,0,0,.25);text-shadow:2px 2px 0 rgba(0,0,0,.25);margin:0 0 18px -6px}
+.panel{background:var(--plum);color:#fff;border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:0 10px 0 #2c0431}
+.panel h2{font-size:clamp(26px,3.4vw,36px);color:var(--pink);margin-bottom:6px}
+.panel p{max-width:70ch}
+.lead{color:#f3dbf6}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.chip{background:#fff;color:#3a0640;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;font-size:14px}
+.feedback{margin-top:12px;display:grid;gap:4px;font-weight:700}
+.feedback .y{color:#8ff0b5}.feedback .n{color:#ffb3c0}
+/* toolbox */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:22px 16px;margin-top:10px}
+.tcard{border-radius:6px;padding:34px 12px 14px;position:relative;color:#1d0420;box-shadow:5px 6px 0 rgba(0,0,0,.25)}
+.tcard h3{position:absolute;top:-14px;left:-8px;margin:0;font:400 20px "Lilita One",sans-serif;color:#fff;padding:4px 14px 6px;transform:rotate(-4deg);border-radius:4px;text-shadow:1px 1px 0 rgba(0,0,0,.3);box-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.tcard .use{font-size:13px;font-weight:700;margin:0 0 8px;opacity:.85}
+.tcard .words{display:flex;flex-wrap:wrap;gap:6px}
+.tcard .words button{min-height:36px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.7);color:#1d0420;font-size:14px;font-weight:700}
+.tcard .words button:hover{background:#fff}
+.detail{margin-top:18px;background:#fff;color:#2a0530;border-radius:18px;padding:16px 18px;display:none}
+.detail.on{display:block}
+.detail .w{font:400 28px "Alfa Slab One",serif;color:var(--plum)}
+/* stations */
+.stack3{display:grid;gap:12px;margin-top:12px}
+.lvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.lvl .n{font-family:Anton,sans-serif;font-size:20px;color:#ffe94d;width:84px;padding-top:10px}
+.big-chunk{font:400 clamp(24px,4vw,36px) "Special Elite",monospace;background:#fff;color:#4b0a52;border-radius:12px;padding:8px 16px;display:inline-block;border-bottom:4px dashed #b45fcf}
+.quiz{background:#fff;color:#2a0530;border-radius:18px;padding:18px;margin-top:14px}
+.quiz .q{font-size:clamp(18px,2.4vw,22px);font-weight:800}
+.quiz .q u{text-decoration:none;border-bottom:3px solid #b45fcf;padding:0 30px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.opts button{background:#f2dcf6}
+.opts button.right{background:#8ff0b5}.opts button.wrong{background:#ffb3c0}
+.bar{height:10px;background:#f2dcf6;border-radius:9px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;background:#b45fcf;width:0;transition:width .3s}
+.seq{display:grid;gap:8px;margin-top:12px}
+.seq button{justify-content:flex-start;text-align:left;background:#fff;font-weight:700;width:100%}
+.seq button[disabled]{opacity:.35;cursor:default}
+.answer{min-height:60px;background:rgba(255,255,255,.08);border:2px dashed #b45fcf;border-radius:14px;padding:10px;display:grid;gap:6px}
+.answer div{background:var(--pink);color:#3a0640;border-radius:10px;padding:8px 12px;font-weight:700}
+.answer div.ok{background:#8ff0b5}.answer div.no{background:#ffb3c0}
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.recipes div{background:var(--plum2);border-radius:14px;padding:10px 14px;font-size:15px}
+.recipes b{color:#ffe94d;display:block}
+/* PREPS */
+.preps{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:14px;align-items:start}
+.slot{margin-bottom:14px}
+.slot label{display:block;font-weight:800;margin-bottom:6px}
+.slot label .L{font:400 26px Anton,sans-serif;color:#ffe94d;margin-right:6px}
+.slot .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.slot .chips button{min-height:34px;padding:4px 10px;font-size:13px;border-radius:999px}
+.preview{background:#fff;color:#2a0530;border-radius:18px;padding:18px;position:sticky;top:12px}
+.preview .txt{font:17px/1.7 Nunito,sans-serif;min-height:120px}
+.preview .ph{color:#9a7aa0;font-style:italic}
+.score{display:flex;align-items:center;gap:14px;margin:12px 0}
+.score .num{font:400 44px "Alfa Slab One",serif;color:var(--plum);line-height:1}
+.score .lvlname{font:400 22px Anton,sans-serif;color:#b45fcf}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:15px;font-weight:700}
+.checks li::before{content:"○ ";color:#b45fcf}.checks li.y::before{content:"● ";color:var(--ok)}
+.hl{border-radius:5px;padding:0 3px;font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;font-weight:700}
+.legend span{border-radius:6px;padding:2px 8px}
+/* notebook */
+.notebook{background:#3a0640;border-radius:22px;padding:20px;border:2px solid #7a1a84}
+.notebook h3{font:400 24px "Special Elite",monospace;color:#f3dbf6;margin:0 0 4px;border-bottom:2px dashed #f3dbf6;display:inline-block}
+.notebook textarea{font-family:"Special Elite",monospace;min-height:170px;background:#fffaf0}
+.flags{display:grid;gap:6px;margin-top:12px}
+.flags div{background:var(--plum2);border-radius:10px;padding:8px 12px;font-size:15px}
+.flags div b{color:#ffe94d}
+.self{display:grid;gap:8px;margin-top:12px}
+.self label{display:flex;gap:10px;align-items:flex-start;background:var(--plum2);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:700}
+.self input{width:22px;height:22px;flex:none;accent-color:#ffe94d}
+.rubric{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-top:14px}
+.rubric div{background:#fff;color:#2a0530;border-radius:16px;padding:14px}
+.rubric b{font:400 22px Anton,sans-serif;color:var(--plum);display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:#ffe94d;color:#3a0640;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 6px 0 #b8a20f;transition:transform .35s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;font-weight:700;color:var(--soft);padding:10px 16px 40px}
+@media(max-width:860px){.preps{grid-template-columns:minmax(0,1fr)}.preview{position:static}}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.step{width:100%!important;grid-template-columns:minmax(0,1fr)}.lvl{grid-template-columns:minmax(0,1fr)}.lvl .n{width:auto;padding:0}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="top">
+    <div>
+      <div class="title-card">
+        <h1>From Chunk to Paragraph</h1>
+        <p>Writing workshop · structures made for description and expression<br><span class="es">Taller de escritura: de un bloque de palabras a un párrafo con estilo.</span></p>
+      </div>
+      <div class="huge">Structures:</div>
+      <div class="meter"><span class="stars" id="stars">0 ★</span><span>Collect stars in every station. <span class="es">Gana estrellas en cada estación.</span></span></div>
+    </div>
+    <div class="stairs" aria-label="The five steps of the workshop">
+      <div class="step"><b>Chunk</b><span><mark>take the dog for a walk</mark></span></div>
+      <div class="step"><b>Sentence</b><span>I <mark>take the dog for a walk</mark>.</span></div>
+      <div class="step"><b>Linked</b><span>Every morning, I take the dog for a walk <mark>because</mark> it helps me relax.</span></div>
+      <div class="step"><b>Basic</b><span><mark>First</mark>, … <mark>Then</mark>, … <mark>After that</mark>, … <mark>Finally</mark>, …</span></div>
+      <div class="step"><b>Confident</b><span><mark>P</mark>oint · <mark>R</mark>eason · <mark>E</mark>xample · <mark>P</mark>oint · <mark>S</mark>egue</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav scroll" aria-label="Stations">
+  <a href="#toolbox">Tool box</a><a href="#s1">1 · Chunk lab</a><a href="#s2">2 · Connector match</a><a href="#s3">3 · Basic order</a><a href="#s4">4 · P.R.E.P.S.</a><a href="#s5">5 · Read &amp; correct</a><a href="#rubric">Rubric</a>
+</nav>
+
+<section class="band" id="toolbox">
+  <span class="ribbon" style="background:#c01ad0">Tool Box</span>
+  <p style="max-width:70ch;font-weight:700;margin-top:0">Tap any word to hear it and see how it works. These are your tools for every station. <span class="es">Toca una palabra para escucharla y ver para qué sirve.</span></p>
+  <div class="tools" id="tools"></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</section>
+
+<section class="band" id="s1">
+  <div class="panel">
+    <span class="ribbon" style="background:#1c2fd6">Station 1 · Chunk lab</span>
+    <h2>Grow one chunk into a strong sentence</h2>
+    <p class="lead">A chunk is a group of words that travel together. Add <b>who</b>, then <b>when / where</b>, then <b>why</b> with a connector. <span class="es">Un chunk es un bloque de palabras. Hazlo crecer en tres niveles.</span></p>
+    <div class="row"><span class="big-chunk" id="chunk">take the dog for a walk</span><button class="ghost" id="newChunk">New chunk</button><button class="ghost" id="sayChunk">Listen</button></div>
+    <div class="stack3">
+      <div class="lvl"><span class="n">Level 1</span><div><input type="text" id="c1" placeholder="Who? → I take the dog for a walk." aria-label="Level 1 sentence"></div></div>
+      <div class="lvl"><span class="n">Level 2</span><div><input type="text" id="c2" placeholder="+ When / where? → Every morning, I take the dog for a walk in the park." aria-label="Level 2 sentence"></div></div>
+      <div class="lvl"><span class="n">Level 3</span><div><input type="text" id="c3" placeholder="+ Why? (connector) → … because it helps me relax." aria-label="Level 3 sentence"></div></div>
+    </div>
+    <div class="row"><button class="go" id="checkChunk">Check my sentences</button><button class="ghost" id="modelChunk">Show a model</button></div>
+    <div class="feedback" id="fb1" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="s2">
+  <div class="panel">
+    <span class="ribbon" style="background:#ff7a12">Station 2 · Connector match</span>
+    <h2>Pick the tool that fits the idea</h2>
+    <p class="lead">Read both ideas. Do they agree, disagree, explain a cause, give an example? Choose the connector. <span class="es">Primero piensa en la relación entre las ideas; luego elige.</span></p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band" id="s3">
+  <div class="panel">
+    <span class="ribbon" style="background:#1a9a2a">Station 3 · Basic structure</span>
+    <h2>First, then, after that, and finally</h2>
+    <p class="lead">Tap the sentences in the right order to build a basic paragraph. <span class="es">Toca las oraciones en orden para armar el párrafo.</span></p>
+    <div class="recipes">
+      <div><b>+ Opener</b>Today is perfect for…</div>
+      <div><b>If … , then …</b>If it rains, then I will stay home.</div>
+      <div><b>Rather than</b>I'd rather walk than drive.</div>
+      <div><b>Only if</b>I will go out only if it stops raining.</div>
+      <div><b>1 · 2 · 3 (and, because)</b>Idea + and + idea + because + reason.</div>
+    </div>
+    <div class="row"><b id="seqTitle" style="color:#ffe94d"></b></div>
+    <div class="preps" style="margin-top:6px">
+      <div class="seq" id="seqBank"></div>
+      <div class="answer" id="seqAns" aria-live="polite"></div>
+    </div>
+    <div class="row"><button class="go" id="seqCheck">Check order</button><button class="ghost" id="seqReset">Reset</button><button class="ghost" id="seqNext">Next paragraph</button><button class="ghost" id="seqSay">Listen</button></div>
+    <div class="feedback" id="fb3"></div>
+  </div>
+</section>
+
+<section class="band" id="s4">
+  <div class="panel">
+    <span class="ribbon" style="background:#e01818">Station 4 · Confident</span>
+    <h2>P.R.E.P.S. paragraph builder</h2>
+    <p class="lead"><b>P</b>oint / <b>R</b>eason / <b>E</b>xample / <b>P</b>oint / <b>S</b>egue. Tap a tool to start each part, then finish the sentence in your words. <span class="es">Toca una herramienta para empezar cada parte y termina la idea con tus palabras.</span></p>
+    <div class="row"><span class="chip" id="topic"></span><button class="ghost" id="newTopic">New topic</button><button class="ghost" id="showModel">Model paragraph</button></div>
+    <div class="preps">
+      <div id="slots"></div>
+      <div class="preview">
+        <div class="txt" id="pv"></div>
+        <div class="legend" id="legend"></div>
+        <div class="score"><span class="num" id="scoreNum">0</span><div><div class="lvlname" id="lvlName">Chunk</div><div style="font-size:14px;font-weight:700">Style meter /100</div></div></div>
+        <ul class="checks" id="checks"></ul>
+        <div class="row">
+          <button class="go" id="pvSay">Listen</button>
+          <button id="pvCopy">Copy</button>
+          <a class="btn" id="pvWa" href="https://wa.me/" target="_blank" rel="noopener">Send by WhatsApp</a>
+          <button class="ghost" id="pvClear" style="color:#4b0a52">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s5">
+  <div class="panel">
+    <span class="ribbon" style="background:#6d2a8a">Station 5 · Read &amp; correct</span>
+    <h2>Keep writing to develop style</h2>
+    <p class="lead">Round up the idea with a beginning, support ideas and a resolution. Then read and correct. <span class="es">Escribe libre, luego revisa con las marcas de color y la lista.</span></p>
+    <div class="preps">
+      <div class="notebook">
+        <h3>keep writing to develop STYLE</h3>
+        <textarea id="free" placeholder="Write your paragraph here… or bring your P.R.E.P.S. paragraph." aria-label="Free writing"></textarea>
+        <div class="row"><button id="bring">Bring my P.R.E.P.S. paragraph</button><button class="go" id="review">Review</button></div>
+        <div class="flags" id="flags" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="preview" style="position:static"><div class="txt" id="freePv"><span class="ph">Your colored text appears here.</span></div></div>
+        <div class="self" id="self"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rubric">
+  <span class="ribbon" style="background:#1b8fa0">Rubric</span>
+  <p style="font-weight:700;margin-top:0;max-width:70ch">Where is your writing today? Aim one step higher next class. <span class="es">¿En qué escalón estás hoy? Apunta un escalón más arriba la próxima clase.</span></p>
+  <div class="rubric">
+    <div><b>Chunk</b>Words that belong together, but no full idea yet.</div>
+    <div><b>Sentence</b>Subject + verb + chunk, capital letter and period.</div>
+    <div><b>Linked</b>Two ideas joined with one connector (because, but, so).</div>
+    <div><b>Basic</b>Clear order: first, then, after that, finally. 4+ sentences.</div>
+    <div><b>Confident</b>P.R.E.P.S. with 4+ kinds of connectors, an example and a segue.</div>
+  </div>
+</section>
+
+<footer>QK · ProfGermandario writing workshop · Your draft stays saved in this browser.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const TB=[
+ {k:"seq",n:"Sequence",es:"Orden de pasos",c:"#ffc6f5",r:"#c01ad0",use:"Put steps or events in order.",ex:"First, I make coffee. Then, I check my notes.",w:["first","then","after that","next","later","finally"]},
+ {k:"cause",n:"Cause & Effect",es:"Causa y efecto",c:"#33c3f3",r:"#1c2fd6",use:"Show why something happens and what it produces.",ex:"I practice every day; therefore, my English is getting stronger.",w:["because","since","so","consequently","thus","therefore","hence","owing to","as a result","as a result of","as a consequence of","because of this","for this reason","leads to","contributes to","brings about","results in","comes from","results from","is the result of","is the consequence of","is due to","is caused by"]},
+ {k:"comp",n:"Comparison",es:"Comparación",c:"#c9f27a",r:"#1a9a2a",use:"Show that two ideas are similar.",ex:"My sister loves reading; similarly, I enjoy a good book.",w:["equally","as with","likewise","in the same way","similarly","like","in comparison","compared to"]},
+ {k:"contr",n:"Contrast",es:"Contraste",c:"#f8f592",r:"#ff7a12",use:"Show a difference or a surprise.",ex:"The class was hard; nevertheless, everybody passed.",w:["however","nevertheless","despite this","on the contrary","yet","whereas","apart from","even so","although","even though","in spite of","while","on the other hand"]},
+ {k:"pers",n:"Persuasion",es:"Persuasión",c:"#9ccdf7",r:"#1b8fa0",use:"Make your idea sound strong and sure.",ex:"Clearly, sleep is the best study tool.",w:["of course","clearly","evidently","surely","indeed","undoubtedly","certainly","besides","again"]},
+ {k:"opin",n:"Opinion",es:"Opinión",c:"#ececec",r:"#222",use:"Introduce what you think or feel.",ex:"In my view, English opens doors to better jobs.",w:["i think","i believe","i feel","in my opinion","in my view","as far as i know","it seems likely","it seems to me","in my experience","as for me","if i'm not mistaken","what i mean is","i'd like to say that","personally"]},
+ {k:"concl",n:"Conclusion",es:"Conclusión",c:"#ffd0bd",r:"#e01818",use:"Close the idea and sum it up.",ex:"To sum up, small daily habits create big results.",w:["to conclude","in conclusion","on the whole","to sum up","summarizing","all in all"]},
+ {k:"illus",n:"Illustration",es:"Ejemplo",c:"#d7a4f2",r:"#6d2a8a",use:"Give an example that makes the idea real.",ex:"Fruits such as plums and blackberries are full of vitamins.",w:["for example","such as","for instance","in other words","as revealed by","to show that","in the case of","as an example"]},
+ {k:"add",n:"Addition",es:"Adición",c:"#74f5c8",r:"#1aa05a",use:"Add one more idea in the same direction.",ex:"She speaks English; in addition, she is learning French.",w:["in addition","not only","but also","besides","furthermore","moreover","then again","also","and"]},
+ {k:"emph",n:"Emphasis",es:"Énfasis",c:"#ff9a5c",r:"#c2410c",use:"Highlight the most important point.",ex:"In fact, reading every night changed my life.",w:["in particular","significantly","in fact","to be sure","in reality","as it happens","i'd like to clarify","above all"]}
+];
+const cat={};TB.forEach(t=>cat[t.k]=t);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cap=s=>s.replace(/^i\b/,"I").replace(/\bi'/g,"I'").replace(/^./,c=>c.toUpperCase());
+let st={stars:0,done:{},draft:{},free:"",self:{}};
+try{const s=JSON.parse(localStorage.getItem("qk-chunk2par")||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("qk-chunk2par",JSON.stringify(st))}catch(e){}};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)};
+const star=key=>{if(st.done[key])return;st.done[key]=1;st.stars++;save();$("stars").textContent=st.stars+" ★";toast("+1 star ★ Great work!")};
+$("stars").textContent=st.stars+" ★";
+const say=txt=>{try{const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="en-US";u.rate=.92;s.speak(u)}catch(e){toast("Audio is not available here")}};
+
+/* connector detection: longest first; 'like' and 'and' are shown but not counted */
+const map={};TB.forEach(t=>t.w.forEach(w=>{if(!map[w])map[w]=t.k}));
+const skip=new Set(["like","and","again","then again"]);
+const keys=Object.keys(map).filter(w=>!skip.has(w)).sort((a,b)=>b.length-a.length);
+const RX=new RegExp("\\b("+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\\b","gi");
+function find(text){const t=text.replace(/’/g,"'");const out=[];let m;RX.lastIndex=0;while((m=RX.exec(t))){out.push({i:m.index,l:m[0].length,k:map[m[0].toLowerCase()]})}return out}
+function paint(text){const hits=find(text);let h="",p=0;hits.forEach(x=>{const c=cat[x.k];h+=esc(text.slice(p,x.i))+'<span class="hl" style="background:'+c.c+'" title="'+c.n+'">'+esc(text.slice(x.i,x.i+x.l))+"</span>";p=x.i+x.l});return h+esc(text.slice(p))}
+const sentences=t=>(t.match(/[^.!?]+[.!?]*/g)||[]).map(s=>s.trim()).filter(Boolean);
+const words=t=>(t.match(/[A-Za-z']+/g)||[]);
+
+/* toolbox */
+$("tools").innerHTML=TB.map(t=>`<div class="tcard" style="background:${t.c}"><h3 style="background:${t.r}">${t.n}</h3><p class="use">${t.use} <span class="es">${t.es}</span></p><div class="words">${t.w.map(w=>`<button data-k="${t.k}" data-w="${w}">${cap(w)}</button>`).join("")}</div></div>`).join("");
+$("tools").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(!b)return;const t=cat[b.dataset.k],w=cap(b.dataset.w);say(w);const d=$("detail");d.classList.add("on");d.innerHTML=`<div class="w">${esc(w)}</div><p style="margin:6px 0"><b style="color:${t.r}">${t.n}</b> · ${t.use} <span class="es">${t.es}</span></p><p style="margin:0"><b>Model:</b> ${paint(t.ex)}</p><div class="row"><button class="go" id="dSay">Listen to the model</button></div>`;$("dSay").onclick=()=>say(t.ex)});
+
+/* station 1 */
+const CH=[["take the dog for a walk","I take the dog for a walk.","Every morning, I take the dog for a walk in the park.","Every morning, I take the dog for a walk in the park because it helps me relax."],
+["clean the kitchen","My brother cleans the kitchen.","On Sundays, my brother cleans the kitchen after lunch.","On Sundays, my brother cleans the kitchen after lunch; as a result, the house feels fresh."],
+["pick up my sister","I pick up my sister.","Tonight, I pick up my sister at the airport at 6:30.","Tonight, I pick up my sister at the airport at 6:30, so I need to leave work early."],
+["practice English","I practice English.","Every night, I practice English for twenty minutes at my desk.","Every night, I practice English for twenty minutes at my desk because I want a better job."],
+["drink a cup of coffee","She drinks a cup of coffee.","At 7 a.m., she drinks a cup of coffee in the kitchen.","At 7 a.m., she drinks a cup of coffee in the kitchen; however, she never drinks it at night."],
+["read a good book","We read a good book.","On weekends, we read a good book in the garden.","On weekends, we read a good book in the garden; in fact, it is our favorite habit."],
+["make a decision","My boss makes a decision.","Today, my boss makes a decision in the meeting.","Today, my boss makes a decision in the meeting; therefore, the team can start the project."],
+["save money","I save money.","Every month, I save money in my bank account.","Every month, I save money in my bank account, so I can travel next year."],
+["call my best friend","I call my best friend.","On Fridays, I call my best friend after work.","On Fridays, I call my best friend after work because we love to share news."],
+["play soccer in the park","They play soccer in the park.","After school, they play soccer in the park near my house.","After school, they play soccer in the park near my house; similarly, I go running there."]];
+let ci=0;
+const setChunk=i=>{ci=i;$("chunk").textContent=CH[i][0];["c1","c2","c3"].forEach(id=>$(id).value="");$("fb1").innerHTML=""};
+$("newChunk").onclick=()=>setChunk((ci+1+Math.floor(Math.random()*(CH.length-1)))%CH.length);
+$("sayChunk").onclick=()=>say(CH[ci][0]);
+const has=(s,ch)=>{const key=ch.toLowerCase().split(" ").filter(w=>w.length>2);const low=s.toLowerCase();const n=key.filter(w=>low.includes(w.slice(0,Math.max(3,w.length-1)))).length;return n/key.length>=.6};
+const TIMEPLACE=/\b(in|at|on|every|after|before|when|today|tonight|tomorrow|yesterday|morning|night|afternoon|weekend|weekends|always|usually|sometimes|near|from|with)\b|\d/i;
+$("checkChunk").onclick=()=>{
+ const v=["c1","c2","c3"].map(id=>$(id).value.trim()),ch=CH[ci][0],L=[];
+ const ok=(c,m)=>L.push(`<span class="${c?"y":"n"}">${c?"✓":"✗"} ${m}</span>`);
+ const form=s=>/^[A-Z]/.test(s)&&/[.!?]$/.test(s);
+ const a=has(v[0],ch)&&form(v[0])&&words(v[0]).length>=4;
+ ok(a,"Level 1: uses the chunk, has a subject, capital letter and final period.");
+ const b=has(v[1],ch)&&form(v[1])&&words(v[1]).length>=words(v[0]).length+2&&TIMEPLACE.test(v[1]);
+ ok(b,"Level 2: longer, and tells when or where.");
+ const c=has(v[2],ch)&&form(v[2])&&words(v[2]).length>words(v[1]).length&&find(v[2]).length>0;
+ ok(c,"Level 3: adds a reason or idea with a Tool Box connector.");
+ if(a&&b&&c){L.push('<span class="y">Your chunk grew into a strong sentence.</span>');star("chunk-"+ci)}
+ $("fb1").innerHTML=L.join("");
+};
+$("modelChunk").onclick=()=>{const m=CH[ci];$("fb1").innerHTML=m.slice(1).map((s,i)=>`<span>Level ${i+1}: ${paint(s)}</span>`).join("")+'<div class="row"><button class="go" id="mSay">Listen</button></div>';$("mSay").onclick=()=>say(m.slice(1).join(" "))};
+setChunk(0);
+
+/* station 2 */
+const Q=[["It was raining, ___ we stayed home.","so",["so","however","for example"],"cause"],
+["I wanted to go out. ___, I was too tired.","However",["However","Therefore","Similarly"],"contr"],
+["Many fruits, ___ blackberries and plums, are full of vitamins.","such as",["such as","although","thus"],"illus"],
+["She speaks English well. ___, she speaks French.","In addition",["In addition","Whereas","Because"],"add"],
+["___, learning English opens doors to better jobs.","In my opinion",["In my opinion","Despite this","Such as"],"opin"],
+["___, practice is the secret of fluency.","To sum up",["To sum up","Whereas","Owing to"],"concl"],
+["My brother loves soccer. ___, my father watches every game.","Likewise",["Likewise","Although","For instance"],"comp"],
+["He failed the test ___ he didn't study.","because",["because","therefore","in addition"],"cause"],
+["___ the traffic, we arrived on time.","Despite",["Despite","Because","Moreover"],"contr"],
+["Reading is important. ___, reading every night changed my life.","In fact",["In fact","On the contrary","Equally"],"emph"],
+["___, a good night's sleep improves your memory.","Clearly",["Clearly","Whereas","Such as"],"pers"],
+["I like tea, ___ my wife prefers coffee.","whereas",["whereas","therefore","for example"],"contr"],
+["The class was hard. ___, everybody passed.","Nevertheless",["Nevertheless","Consequently","For example"],"contr"],
+["Exercise is healthy. ___, it helps you sleep better.","Furthermore",["Furthermore","Although","Hence"],"add"],
+["The meeting was cancelled ___ the storm.","because of",["because of","in spite","likewise"],"cause"],
+["Some jobs, ___ nursing, need very good communication.","for instance",["for instance","yet","so"],"illus"]];
+let round=[],qi=0,good=0;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function newRound(){round=shuffle(Q).slice(0,8);qi=0;good=0;drawQ()}
+function drawQ(){
+ const z=$("quiz");
+ if(qi>=round.length){z.innerHTML=`<div class="q">Score: ${good} / ${round.length}</div><p>${good>=7?"Excellent: you read the relationship between ideas.":"Look at the Tool Box colors again and try a new round."}</p><button class="go" id="again">New round</button>`;$("again").onclick=newRound;if(good>=7)star("quiz-"+Date.now().toString().slice(0,-5));return}
+ const q=round[qi];
+ z.innerHTML=`<div style="font-weight:800;color:#b45fcf">Question ${qi+1} of ${round.length}</div><div class="q">${esc(q[0]).replace("___","<u> </u>")}</div><div class="opts">${shuffle(q[2]).map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="qfb" style="margin-top:10px;font-weight:700"></div><div class="bar"><i style="width:${qi/round.length*100}%"></i></div>`;
+ z.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||z.dataset.lock==="1")return;z.dataset.lock="1";const right=b.dataset.o===q[1];if(right)good++;b.classList.add(right?"right":"wrong");z.querySelectorAll(".opts button").forEach(x=>{if(x.dataset.o===q[1])x.classList.add("right")});const c=cat[q[3]];const full=q[0].replace("___",q[1]).replace(/^./,m=>m.toUpperCase());$("qfb").innerHTML=`${right?"Correct!":"Not this time."} <span style="background:${c.c};border-radius:6px;padding:1px 8px">${c.n}</span> — ${c.use}<div class="row"><button id="qs">Listen</button><button class="go" id="qn">Next</button></div>`;$("qs").onclick=()=>say(full);$("qn").onclick=()=>{z.dataset.lock="0";qi++;drawQ()}};
+}
+newRound();
+
+/* station 3 */
+const SEQ=[["Errands with the dog",["First, you need to take the dog for a walk.","Then, make sure to clean both the room and the kitchen.","After that, remember to go to the supermarket.","Finally, pick up your sister from the airport at 6:30 PM."]],
+["My morning routine",["First, I wake up at six and drink a glass of water.","Then, I take a cold shower to feel awake.","After that, I review my English notes for ten minutes.","Finally, I leave home with a clear plan for the day."]],
+["A perfect cup of coffee",["First, boil fresh water in the kettle.","Then, put two spoons of ground coffee in the filter.","After that, pour the hot water slowly and wait three minutes.","Finally, serve the coffee and enjoy it with a friend."]],
+["Before a job interview",["First, research the company and its products.","Then, write three stories about your best achievements.","After that, practice your answers out loud in English.","Finally, sleep well and arrive ten minutes early."]],
+["Planning a weekend trip",["First, choose a place that you can reach in two hours.","Then, book a small hotel with good reviews.","After that, pack light clothes, a camera and a book.","Finally, turn off your phone and enjoy the trip."]]];
+let si=0,bank=[],pick=[];
+function drawSeq(){
+ const s=SEQ[si];$("seqTitle").textContent="Paragraph: "+s[0];
+ $("seqBank").innerHTML=bank.map((t,i)=>`<button data-i="${i}" ${pick.includes(i)?"disabled":""}>${esc(t.replace(/^(First|Then|After that|Finally), /,""))}</button>`).join("");
+ $("seqAns").innerHTML=pick.length?pick.map(i=>`<div>${esc(bank[i])}</div>`).join(""):'<span style="opacity:.7">Your paragraph appears here.</span>';
+}
+function newSeq(n){si=n;bank=shuffle(SEQ[si][1]);pick=[];$("fb3").innerHTML="";drawSeq()}
+$("seqBank").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;pick.push(+b.dataset.i);drawSeq()};
+$("seqReset").onclick=()=>{pick=[];$("fb3").innerHTML="";drawSeq()};
+$("seqNext").onclick=()=>newSeq((si+1)%SEQ.length);
+$("seqSay").onclick=()=>say(SEQ[si][1].join(" "));
+$("seqCheck").onclick=()=>{
+ if(pick.length<4){$("fb3").innerHTML='<span class="n">Tap all four sentences first.</span>';return}
+ const right=SEQ[si][1];let ok=0;
+ [...$("seqAns").children].forEach((d,k)=>{const y=bank[pick[k]]===right[k];if(y)ok++;d.className=y?"ok":"no"});
+ $("fb3").innerHTML=ok===4?'<span class="y">Perfect order! Now read it out loud.</span>':`<span class="n">${ok} of 4 in place. Look for First, Then, After that, Finally.</span>`;
+ if(ok===4)star("seq-"+si);
+};
+newSeq(0);
+
+/* station 4 */
+const TOPICS=[["Today is perfect for a walk.","Hoy es perfecto para caminar."],["Is it better to work from home?","¿Es mejor trabajar desde casa?"],["Why should adults learn English?","¿Por qué los adultos deben aprender inglés?"],["Morning or night: when do you study best?","¿Mañana o noche: cuándo estudias mejor?"],["Is social media good for us?","¿Las redes sociales nos hacen bien?"],["The best habit I have.","El mejor hábito que tengo."],["Should kids have a phone?","¿Los niños deben tener celular?"]];
+const SL=[["p1","P","Point","Say your main idea.","Tu idea principal.",["I think","I believe","In my opinion,","In my view,","Personally,","It seems to me that"]],
+["r","R","Reason","Explain why.","Explica por qué.",["because","since","The reason is that","Owing to","As a result,"]],
+["e","E","Example","Make it real with an example.","Hazlo real con un ejemplo.",["For example,","For instance,","such as","In the case of","As an example,"]],
+["p2","P","Point","Say your idea again, stronger.","Repite tu idea con más fuerza.",["Therefore,","To sum up,","In fact,","Clearly,","In conclusion,","That is why"]],
+["s","S","Segue","Connect to the next topic.","Conecta con el siguiente tema.",["Now, let me tell you about","That brings me to","Next, let's look at","Speaking of"]]];
+let ti=0;
+const setTopic=i=>{ti=i;$("topic").innerHTML=`Topic: ${esc(TOPICS[i][0])} <span class="es">· ${esc(TOPICS[i][1])}</span>`};
+$("newTopic").onclick=()=>setTopic((ti+1)%TOPICS.length);
+setTopic(0);
+$("slots").innerHTML=SL.map(s=>`<div class="slot"><label for="f-${s[0]}"><span class="L">${s[1]}</span>${s[2]} — ${s[3]} <span class="es">${s[4]}</span></label><div class="chips">${s[5].map(c=>`<button data-f="${s[0]}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div><textarea id="f-${s[0]}" rows="2"></textarea></div>`).join("");
+SL.forEach(s=>{$("f-"+s[0]).value=st.draft[s[0]]||""});
+$("slots").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;const t=$("f-"+b.dataset.f);const v=t.value.trim();t.value=(v?v+" ":"")+b.dataset.c+" ";t.focus();t.setSelectionRange(t.value.length,t.value.length);upd()});
+$("slots").addEventListener("input",upd);
+const para=()=>SL.map(s=>$("f-"+s[0]).value.trim()).filter(Boolean).map(x=>/[.!?]$/.test(x)?x:x+".").join(" ");
+function grade(text,parts){
+ const ss=sentences(text),wc=words(text).length,cats=new Set(find(text).map(x=>x.k));
+ const form=ss.length&&ss.every(s=>/^[A-Z"]/.test(s)&&/[.!?]$/.test(s));
+ const C=[[parts>=5,"All five parts of P.R.E.P.S."],[wc>=60,"60+ words ("+wc+")"],[ss.length>=5,"5+ sentences ("+ss.length+")"],[cats.size>=4,"4+ kinds of connectors ("+cats.size+")"],[cats.has("illus"),"A real example (for example, for instance…)"],[!!form,"Capital letters and final periods"]];
+ let sc=parts*8+Math.min(15,Math.round(wc/4))+Math.min(20,cats.size*5)+Math.min(15,ss.length*3)+(form?10:0);
+ sc=Math.min(100,sc);
+ const lv=sc>=85?"Confident":sc>=60?"Basic":sc>=35?"Linked":sc>=10?"Sentence":"Chunk";
+ return{C,sc,lv,cats};
+}
+function upd(){
+ SL.forEach(s=>st.draft[s[0]]=$("f-"+s[0]).value);save();
+ const t=para(),parts=SL.filter(s=>words($("f-"+s[0]).value).length>=4).length;
+ $("pv").innerHTML=t?paint(t):'<span class="ph">Your paragraph grows here while you write.</span>';
+ const g=grade(t,parts);
+ $("scoreNum").textContent=g.sc;$("lvlName").textContent=g.lv;
+ $("checks").innerHTML=g.C.map(c=>`<li class="${c[0]?"y":""}">${esc(c[1])}</li>`).join("");
+ $("legend").innerHTML=TB.filter(x=>g.cats.has(x.k)).map(x=>`<span style="background:${x.c}">${x.n}</span>`).join("");
+ $("pvWa").href="https://wa.me/?text="+encodeURIComponent("My P.R.E.P.S. paragraph ("+TOPICS[ti][0]+"):\n\n"+t+"\n\nStyle meter: "+g.sc+"/100");
+ if(g.sc>=85)star("preps-"+ti);
+}
+$("pvSay").onclick=()=>{const t=para();t?say(t):toast("Write something first")};
+$("pvCopy").onclick=()=>{const t=para();if(!t)return toast("Write something first");try{navigator.clipboard.writeText(t).then(()=>toast("Copied"),()=>toast("Select the text and copy it"))}catch(e){toast("Select the text and copy it")}};
+$("pvClear").onclick=()=>{SL.forEach(s=>$("f-"+s[0]).value="");upd()};
+const MODEL={p1:"Today is perfect for a walk. If it does not rain, I will go to the park.",r:"Walking in the park is healthy because it gives me fresh air and exercise.",e:"For instance, I can play soccer with my friends there, which helps me stay fit and happy. But if it rains, I will stay indoors. Staying home can be relaxing, and it gives me time to watch a movie or read a book.",p2:"Therefore, no matter the weather, I can enjoy my day.",s:"Now, let me tell you about my plans for the weekend."};
+$("showModel").onclick=()=>{const has=SL.some(s=>$("f-"+s[0]).value.trim());if(has&&$("showModel").dataset.c!=="1"){$("showModel").dataset.c="1";$("showModel").textContent="Tap again to replace my text";return}$("showModel").dataset.c="0";$("showModel").textContent="Model paragraph";setTopic(0);SL.forEach(s=>$("f-"+s[0]).value=MODEL[s[0]]);upd()};
+upd();
+
+/* station 5 */
+const SELF=[["intro","Introduction: an intelligent first topic sentence."],["main","Main idea develop: facts or supported opinions."],["out","Outcome: closing arguments that finish the idea."],["read","I read my text out loud and corrected it."],["tools","I used tools from 3+ different cards."]];
+$("self").innerHTML=SELF.map(s=>`<label><input type="checkbox" data-s="${s[0]}" ${st.self[s[0]]?"checked":""}><span>${s[1]}</span></label>`).join("");
+$("self").onchange=e=>{const c=e.target.closest("input");if(!c)return;st.self[c.dataset.s]=c.checked;save();if(SELF.every(s=>st.self[s[0]]))star("self-"+new Date().toDateString())};
+$("free").value=st.free||"";
+$("free").addEventListener("input",()=>{st.free=$("free").value;save()});
+$("bring").onclick=()=>{const t=para();if(!t)return toast("Your P.R.E.P.S. paragraph is empty");$("free").value=t;st.free=t;save();review()};
+const STOP=new Set("the a an and to of in is it i my me you we he she they that this for on with at be are was it's can will not but so or as your have has do".split(" "));
+function review(){
+ const t=$("free").value.trim(),F=[];
+ if(!t){$("flags").innerHTML="";$("freePv").innerHTML='<span class="ph">Your colored text appears here.</span>';return}
+ $("freePv").innerHTML=paint(t);
+ const ss=sentences(t);
+ ss.forEach((s,i)=>{if(!/^[A-Z"]/.test(s))F.push(["Capital letter",`Sentence ${i+1} starts with a small letter.`]);if(words(s).length>30)F.push(["Long sentence",`Sentence ${i+1} has ${words(s).length} words. Split it with a period and a connector.`]);if(/^(and|but|because)\b/i.test(s)&&words(s).length<8)F.push(["Fragment",`Sentence ${i+1} looks incomplete: "${s}"`])});
+ if(!/[.!?]$/.test(t))F.push(["Final period","End your paragraph with a period."]);
+ if(/(^|\s)i(\s|')/.test(t))F.push(["I","The word I is always a capital letter."]);
+ if(/  +/.test(t))F.push(["Spaces","There are double spaces."]);
+ const cnt={};words(t).forEach(w=>{w=w.toLowerCase();if(w.length>3&&!STOP.has(w))cnt[w]=(cnt[w]||0)+1});
+ Object.entries(cnt).filter(x=>x[1]>=3).forEach(x=>F.push(["Repeated word",`"${x[0]}" appears ${x[1]} times. Try a synonym.`]));
+ const k=new Set(find(t).map(x=>x.k));
+ if(k.size<3)F.push(["Style",`You used ${k.size} kind(s) of connectors. Add tools from other cards.`]);
+ if(ss.length<4)F.push(["Length","A paragraph needs 4+ sentences: beginning, support, resolution."]);
+ $("flags").innerHTML=F.length?F.map(f=>`<div><b>${esc(f[0])}:</b> ${esc(f[1])}</div>`).join(""):'<div><b>Clean!</b> No problems found. Read it out loud one more time.</div>';
+ if(!F.length)star("free-"+t.length);
+}
+$("review").onclick=review;
+if(st.free)review();
+}
+</script>
+</body>
+</html>
