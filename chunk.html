@@ -121,7 +121,25 @@ textarea{min-height:80px;resize:vertical}
 .rubric{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-top:14px}
 .rubric div{background:#fff;color:#2a0530;border-radius:16px;padding:14px}
 .rubric b{font:400 22px Anton,sans-serif;color:var(--plum);display:block}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:#ffe94d;color:#3a0640;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 6px 0 #b8a20f;transition:transform .35s;z-index:9}
+.detail .tr{font:700 18px Nunito,sans-serif;color:#b45fcf}
+.detail .exes{color:#6a4a70;font-style:italic;margin:4px 0 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.gcard{background:#fff;color:#2a0530;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.gcard .tag{font:400 15px "Special Elite",monospace;color:#4b0a52;border-bottom:2px dashed #b45fcf;align-self:flex-start}
+.gcard .es2{color:#6a4a70;font-style:italic;font-size:14px}
+.gcard button{min-height:38px;padding:6px 12px;font-size:14px;align-self:flex-start;margin-top:auto}
+.plib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:10px}
+.pcard{background:#fff;color:#2a0530;border-radius:20px;padding:18px;box-shadow:0 8px 0 #b45fcf;display:flex;flex-direction:column}
+.pcard h3{font:400 24px "Alfa Slab One",serif;color:var(--plum);margin:0 0 4px;line-height:1.1}
+.pcard .focus{font-size:13px;font-weight:800;color:#b45fcf;margin-bottom:8px}
+.pcard .en{font-size:16px;line-height:1.7}
+.pcard .esp{display:none;margin-top:10px;padding-top:10px;border-top:2px dashed #e6c8ec;color:#6a4a70;font-style:italic}
+.pcard.tr .esp{display:block}
+.pcard .row{margin-top:auto;padding-top:12px}
+.pcard .row button,.pcard .row .btn{min-height:40px;padding:8px 14px;font-size:14px}
+.gpt{background:#10a37f;color:#fff}
+.fab{position:fixed;right:16px;bottom:16px;z-index:8;background:#10a37f;color:#fff;border-radius:999px;padding:12px 20px;box-shadow:0 6px 0 #0a6b53;font-weight:800}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(120px);background:#ffe94d;color:#3a0640;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 6px 0 #b8a20f;transition:transform .35s;z-index:9}
 .toast.on{transform:translateX(-50%) translateY(0)}
 footer{text-align:center;font-weight:700;color:var(--soft);padding:10px 16px 40px}
 @media(max-width:860px){.preps{grid-template-columns:minmax(0,1fr)}.preview{position:static}}
@@ -151,7 +169,7 @@ footer{text-align:center;font-weight:700;color:var(--soft);padding:10px 16px 40p
 </header>
 
 <nav class="nav scroll" aria-label="Stations">
-  <a href="#toolbox">Tool box</a><a href="#s1">1 · Chunk lab</a><a href="#s2">2 · Connector match</a><a href="#s3">3 · Basic order</a><a href="#s4">4 · P.R.E.P.S.</a><a href="#s5">5 · Read &amp; correct</a><a href="#rubric">Rubric</a>
+  <a href="#toolbox">Tool box</a><a href="#s1">1 · Chunk lab</a><a href="#s2">2 · Connector match</a><a href="#s3">3 · Basic order</a><a href="#s4">4 · P.R.E.P.S.</a><a href="#library">Paragraph library</a><a href="#s5">5 · Read &amp; correct</a><a href="#rubric">Rubric</a>
 </nav>
 
 <section class="band" id="toolbox">
@@ -174,6 +192,9 @@ footer{text-align:center;font-weight:700;color:var(--soft);padding:10px 16px 40p
     </div>
     <div class="row"><button class="go" id="checkChunk">Check my sentences</button><button class="ghost" id="modelChunk">Show a model</button></div>
     <div class="feedback" id="fb1" aria-live="polite"></div>
+    <h2 style="margin-top:28px;font-size:clamp(22px,3vw,30px)">More models: chunk → strong sentence</h2>
+    <p class="lead" style="margin-top:4px">Read, listen and copy the pattern with your own chunk. <span class="es">Lee, escucha y copia el patrón con tu propio chunk.</span></p>
+    <div class="gallery" id="gallery"></div>
   </div>
 </section>
 
@@ -225,11 +246,18 @@ footer{text-align:center;font-weight:700;color:var(--soft);padding:10px 16px 40p
           <button class="go" id="pvSay">Listen</button>
           <button id="pvCopy">Copy</button>
           <a class="btn" id="pvWa" href="https://wa.me/" target="_blank" rel="noopener">Send by WhatsApp</a>
+          <a class="btn gpt" id="pvGpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Feedback from ChatGPT</a>
           <button class="ghost" id="pvClear" style="color:#4b0a52">Clear</button>
         </div>
       </div>
     </div>
   </div>
+</section>
+
+<section class="band" id="library">
+  <span class="ribbon" style="background:#c2410c">Paragraph library</span>
+  <p style="max-width:70ch;font-weight:700;margin-top:0">Six model paragraphs built with the Tool Box. The colors show each tool at work. Listen, read the Spanish, then talk about it with ChatGPT. <span class="es">Seis párrafos modelo: escucha, lee la traducción y practica hablando.</span></p>
+  <div class="plib" id="plib"></div>
 </section>
 
 <section class="band" id="s5">
@@ -265,6 +293,7 @@ footer{text-align:center;font-weight:700;color:var(--soft);padding:10px 16px 40p
 </section>
 
 <footer>QK · ProfGermandario writing workshop · Your draft stays saved in this browser.</footer>
+<a class="btn fab" id="fab" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Abre ChatGPT y toca el botón de voz para hablar">Speak with ChatGPT</a>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -282,6 +311,113 @@ const TB=[
  {k:"emph",n:"Emphasis",es:"Énfasis",c:"#ff9a5c",r:"#c2410c",use:"Highlight the most important point.",ex:"In fact, reading every night changed my life.",w:["in particular","significantly","in fact","to be sure","in reality","as it happens","i'd like to clarify","above all"]}
 ];
 const cat={};TB.forEach(t=>cat[t.k]=t);
+/* word: [Spanish, example, ejemplo] */
+const WX={
+"first":["primero","First, I open my notebook.","Primero, abro mi cuaderno."],
+"then":["luego","Then, I write the date.","Luego, escribo la fecha."],
+"after that":["después de eso","After that, I read the lesson.","Después de eso, leo la lección."],
+"next":["a continuación","Next, we practice the new words.","A continuación, practicamos las palabras nuevas."],
+"later":["más tarde","Later, I call my teacher.","Más tarde, llamo a mi profesor."],
+"finally":["finalmente","Finally, I review everything.","Finalmente, repaso todo."],
+"because":["porque","I study at night because I work all day.","Estudio de noche porque trabajo todo el día."],
+"since":["ya que","Since it is late, let's go home.","Ya que es tarde, vámonos a casa."],
+"so":["así que","I was hungry, so I made a sandwich.","Tenía hambre, así que hice un sándwich."],
+"consequently":["en consecuencia","He missed the bus; consequently, he arrived late.","Perdió el bus; en consecuencia, llegó tarde."],
+"thus":["así / de este modo","She saved every month and thus bought a car.","Ahorró cada mes y así compró un carro."],
+"therefore":["por lo tanto","I practice daily; therefore, I improve fast.","Practico a diario; por lo tanto, mejoro rápido."],
+"hence":["de ahí / por eso","The road was closed, hence the delay.","La vía estaba cerrada, de ahí el retraso."],
+"owing to":["debido a","Owing to the rain, the game was cancelled.","Debido a la lluvia, se canceló el partido."],
+"as a result":["como resultado","I slept well; as a result, I felt great.","Dormí bien; como resultado, me sentí genial."],
+"as a result of":["como resultado de","As a result of his effort, he got the job.","Como resultado de su esfuerzo, consiguió el trabajo."],
+"as a consequence of":["como consecuencia de","As a consequence of the storm, the lights went out.","Como consecuencia de la tormenta, se fue la luz."],
+"because of this":["por esto","The price went up. Because of this, people bought less.","El precio subió. Por esto, la gente compró menos."],
+"for this reason":["por esta razón","English is global. For this reason, I study it.","El inglés es global. Por esta razón, lo estudio."],
+"leads to":["lleva a","Stress leads to bad decisions.","El estrés lleva a malas decisiones."],
+"contributes to":["contribuye a","Exercise contributes to a long life.","El ejercicio contribuye a una vida larga."],
+"brings about":["provoca / genera","Technology brings about big changes.","La tecnología genera grandes cambios."],
+"results in":["da como resultado","Practice results in confidence.","La práctica da como resultado confianza."],
+"comes from":["viene de","Success comes from small habits.","El éxito viene de pequeños hábitos."],
+"results from":["resulta de","Fluency results from daily practice.","La fluidez resulta de la práctica diaria."],
+"is the result of":["es el resultado de","This promotion is the result of hard work.","Este ascenso es el resultado del trabajo duro."],
+"is the consequence of":["es la consecuencia de","The delay is the consequence of bad planning.","El retraso es la consecuencia de una mala planeación."],
+"is due to":["se debe a","The traffic is due to an accident.","El tráfico se debe a un accidente."],
+"is caused by":["es causado por","The noise is caused by the construction.","El ruido es causado por la construcción."],
+"equally":["igualmente","Both teams played equally well.","Ambos equipos jugaron igualmente bien."],
+"as with":["al igual que con","As with any sport, tennis needs practice.","Al igual que cualquier deporte, el tenis requiere práctica."],
+"likewise":["del mismo modo","My mom loves coffee; likewise, my dad drinks it every day.","A mi mamá le encanta el café; del mismo modo, mi papá lo toma todos los días."],
+"in the same way":["de la misma manera","Muscles grow with training; in the same way, the brain grows with study.","Los músculos crecen con entrenamiento; de la misma manera, el cerebro crece con el estudio."],
+"similarly":["de manera similar","Running clears my mind; similarly, meditation calms me.","Correr me despeja la mente; de manera similar, la meditación me calma."],
+"like":["como","She sings like a professional.","Ella canta como una profesional."],
+"in comparison":["en comparación","The old phone was heavy. In comparison, the new one is light.","El teléfono viejo era pesado. En comparación, el nuevo es liviano."],
+"compared to":["comparado con","Compared to last year, I speak much better.","Comparado con el año pasado, hablo mucho mejor."],
+"however":["sin embargo","I like the city; however, it is very noisy.","Me gusta la ciudad; sin embargo, es muy ruidosa."],
+"nevertheless":["no obstante","It was difficult; nevertheless, we finished.","Fue difícil; no obstante, terminamos."],
+"despite this":["a pesar de esto","He was tired. Despite this, he went to class.","Estaba cansado. A pesar de esto, fue a clase."],
+"on the contrary":["al contrario","It is not boring; on the contrary, it is exciting.","No es aburrido; al contrario, es emocionante."],
+"yet":["y aun así","The test was short, yet it was hard.","El examen fue corto, y aun así fue difícil."],
+"whereas":["mientras que","I love the beach, whereas my wife prefers the mountains.","Me encanta la playa, mientras que mi esposa prefiere las montañas."],
+"apart from":["aparte de","Apart from English, she speaks Italian.","Aparte del inglés, ella habla italiano."],
+"even so":["aun así","The hotel was expensive. Even so, we stayed there.","El hotel era caro. Aun así, nos quedamos allí."],
+"although":["aunque","Although it rained, we played soccer.","Aunque llovió, jugamos fútbol."],
+"even though":["a pesar de que","Even though I was nervous, I spoke clearly.","A pesar de que estaba nervioso, hablé con claridad."],
+"in spite of":["a pesar de","In spite of the traffic, I arrived on time.","A pesar del tráfico, llegué a tiempo."],
+"while":["mientras que","While some people love winter, I prefer summer.","Mientras que algunas personas aman el invierno, yo prefiero el verano."],
+"on the other hand":["por otro lado","The job pays well. On the other hand, it is stressful.","El trabajo paga bien. Por otro lado, es estresante."],
+"of course":["por supuesto","Of course, you can do it.","Por supuesto, tú puedes hacerlo."],
+"clearly":["claramente","Clearly, this plan works.","Claramente, este plan funciona."],
+"evidently":["evidentemente","Evidently, she practiced a lot.","Evidentemente, ella practicó mucho."],
+"surely":["seguramente","Surely, you know the answer.","Seguramente sabes la respuesta."],
+"indeed":["en efecto","It was indeed a great day.","Fue, en efecto, un gran día."],
+"undoubtedly":["sin duda","Undoubtedly, reading improves your vocabulary.","Sin duda, leer mejora tu vocabulario."],
+"certainly":["ciertamente","This is certainly the best option.","Esta es ciertamente la mejor opción."],
+"besides":["además","The park is beautiful. Besides, it is free.","El parque es hermoso. Además, es gratis."],
+"again":["de nuevo","Again, practice is the key.","De nuevo, la práctica es la clave."],
+"i think":["creo / pienso","I think English is useful for everyone.","Creo que el inglés es útil para todos."],
+"i believe":["creo (con convicción)","I believe you can learn fast.","Creo que puedes aprender rápido."],
+"i feel":["siento","I feel that this class helps me.","Siento que esta clase me ayuda."],
+"in my opinion":["en mi opinión","In my opinion, mornings are the best time to study.","En mi opinión, las mañanas son el mejor momento para estudiar."],
+"in my view":["desde mi punto de vista","In my view, health comes first.","Desde mi punto de vista, la salud es lo primero."],
+"as far as i know":["hasta donde sé","As far as I know, the store opens at nine.","Hasta donde sé, la tienda abre a las nueve."],
+"it seems likely":["parece probable","It seems likely that it will rain.","Parece probable que llueva."],
+"it seems to me":["me parece","It seems to me that you are ready.","Me parece que estás listo."],
+"in my experience":["según mi experiencia","In my experience, short lessons work better.","Según mi experiencia, las lecciones cortas funcionan mejor."],
+"as for me":["en cuanto a mí","As for me, I prefer tea.","En cuanto a mí, prefiero el té."],
+"if i'm not mistaken":["si no me equivoco","If I'm not mistaken, the meeting is at three.","Si no me equivoco, la reunión es a las tres."],
+"what i mean is":["lo que quiero decir es","What I mean is that we need more time.","Lo que quiero decir es que necesitamos más tiempo."],
+"i'd like to say that":["me gustaría decir que","I'd like to say that you did a great job.","Me gustaría decir que hiciste un gran trabajo."],
+"personally":["personalmente","Personally, I love cooking.","Personalmente, me encanta cocinar."],
+"to conclude":["para concluir","To conclude, I want to thank my team.","Para concluir, quiero agradecer a mi equipo."],
+"in conclusion":["en conclusión","In conclusion, habits change lives.","En conclusión, los hábitos cambian vidas."],
+"on the whole":["en general","On the whole, it was a good trip.","En general, fue un buen viaje."],
+"to sum up":["en resumen","To sum up, practice every day.","En resumen, practica todos los días."],
+"summarizing":["resumiendo","Summarizing, we need a new plan.","Resumiendo, necesitamos un plan nuevo."],
+"all in all":["en definitiva","All in all, I am happy with my progress.","En definitiva, estoy feliz con mi progreso."],
+"for example":["por ejemplo","I love tropical fruit, for example, mangoes.","Me encanta la fruta tropical, por ejemplo, los mangos."],
+"such as":["como / tales como","I play sports such as tennis and soccer.","Practico deportes como el tenis y el fútbol."],
+"for instance":["por ejemplo","Some habits help. For instance, reading before bed.","Algunos hábitos ayudan. Por ejemplo, leer antes de dormir."],
+"in other words":["en otras palabras","He is a night owl; in other words, he works late.","Es un búho nocturno; en otras palabras, trabaja hasta tarde."],
+"as revealed by":["según revela","Sleep is vital, as revealed by many studies.","Dormir es vital, según revelan muchos estudios."],
+"to show that":["para mostrar que","I made a plan to show that I am ready.","Hice un plan para mostrar que estoy listo."],
+"in the case of":["en el caso de","In the case of rain, we stay inside.","En caso de lluvia, nos quedamos adentro."],
+"as an example":["como ejemplo","As an example, look at this email.","Como ejemplo, mira este correo."],
+"in addition":["además","In addition, the course includes audio.","Además, el curso incluye audio."],
+"not only":["no solo","She is not only smart but also kind.","Ella no solo es inteligente sino también amable."],
+"but also":["sino también","He plays not only the guitar but also the piano.","Él toca no solo la guitarra sino también el piano."],
+"furthermore":["además / es más","Furthermore, the price is fair.","Además, el precio es justo."],
+"moreover":["más aún","Moreover, it saves you time.","Más aún, te ahorra tiempo."],
+"then again":["por otra parte","Then again, maybe he is right.","Por otra parte, tal vez él tenga razón."],
+"also":["también","I also speak French.","También hablo francés."],
+"and":["y","I read and write every day.","Leo y escribo todos los días."],
+"in particular":["en particular","I love fruit, in particular blackberries.","Me encanta la fruta, en particular las moras."],
+"significantly":["de manera significativa","My English improved significantly.","Mi inglés mejoró de manera significativa."],
+"in fact":["de hecho","In fact, I started only last year.","De hecho, empecé apenas el año pasado."],
+"to be sure":["desde luego","To be sure, it was not easy.","Desde luego, no fue fácil."],
+"in reality":["en realidad","In reality, the test was simple.","En realidad, el examen fue sencillo."],
+"as it happens":["da la casualidad de que","As it happens, I know the manager.","Da la casualidad de que conozco al gerente."],
+"i'd like to clarify":["me gustaría aclarar","I'd like to clarify one point.","Me gustaría aclarar un punto."],
+"above all":["sobre todo","Above all, be patient with yourself.","Sobre todo, ten paciencia contigo mismo."]
+};
+const GPT=q=>"https://chatgpt.com/?q="+encodeURIComponent(q);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cap=s=>s.replace(/^i\b/,"I").replace(/\bi'/g,"I'").replace(/^./,c=>c.toUpperCase());
@@ -305,21 +441,70 @@ const words=t=>(t.match(/[A-Za-z']+/g)||[]);
 
 /* toolbox */
 $("tools").innerHTML=TB.map(t=>`<div class="tcard" style="background:${t.c}"><h3 style="background:${t.r}">${t.n}</h3><p class="use">${t.use} <span class="es">${t.es}</span></p><div class="words">${t.w.map(w=>`<button data-k="${t.k}" data-w="${w}">${cap(w)}</button>`).join("")}</div></div>`).join("");
-$("tools").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(!b)return;const t=cat[b.dataset.k],w=cap(b.dataset.w);say(w);const d=$("detail");d.classList.add("on");d.innerHTML=`<div class="w">${esc(w)}</div><p style="margin:6px 0"><b style="color:${t.r}">${t.n}</b> · ${t.use} <span class="es">${t.es}</span></p><p style="margin:0"><b>Model:</b> ${paint(t.ex)}</p><div class="row"><button class="go" id="dSay">Listen to the model</button></div>`;$("dSay").onclick=()=>say(t.ex)});
+$("tools").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(!b)return;const t=cat[b.dataset.k],w=cap(b.dataset.w),x=WX[b.dataset.w]||["",t.ex,""];say(w);const d=$("detail");d.classList.add("on");
+ const ask=`I'm a Spanish speaker learning English. Teach me the connector "${w}" (${t.n}). Give me 3 short example sentences with Spanish translation, then ask me to write my own sentence and correct it. Let's practice speaking.`;
+ d.innerHTML=`<div class="w">${esc(w)}</div><div class="tr">Español: ${esc(x[0])}</div><p style="margin:6px 0"><b style="color:${t.r}">${t.n}</b> · ${t.use} <span class="es">${t.es}</span></p><p style="margin:10px 0 0;font-size:18px"><b>Example:</b> ${paint(x[1])}</p><p class="exes">${esc(x[2])}</p><div class="row"><button class="go" id="dSay">Listen to the example</button><button id="dW">Listen to the word</button><a class="btn gpt" href="${GPT(ask)}" target="_blank" rel="noopener">Practice it with ChatGPT</a></div>`;
+ $("dSay").onclick=()=>say(x[1]);$("dW").onclick=()=>say(w);d.scrollIntoView({block:"nearest",behavior:"smooth"})});
 
 /* station 1 */
-const CH=[["take the dog for a walk","I take the dog for a walk.","Every morning, I take the dog for a walk in the park.","Every morning, I take the dog for a walk in the park because it helps me relax."],
-["clean the kitchen","My brother cleans the kitchen.","On Sundays, my brother cleans the kitchen after lunch.","On Sundays, my brother cleans the kitchen after lunch; as a result, the house feels fresh."],
-["pick up my sister","I pick up my sister.","Tonight, I pick up my sister at the airport at 6:30.","Tonight, I pick up my sister at the airport at 6:30, so I need to leave work early."],
-["practice English","I practice English.","Every night, I practice English for twenty minutes at my desk.","Every night, I practice English for twenty minutes at my desk because I want a better job."],
-["drink a cup of coffee","She drinks a cup of coffee.","At 7 a.m., she drinks a cup of coffee in the kitchen.","At 7 a.m., she drinks a cup of coffee in the kitchen; however, she never drinks it at night."],
-["read a good book","We read a good book.","On weekends, we read a good book in the garden.","On weekends, we read a good book in the garden; in fact, it is our favorite habit."],
-["make a decision","My boss makes a decision.","Today, my boss makes a decision in the meeting.","Today, my boss makes a decision in the meeting; therefore, the team can start the project."],
-["save money","I save money.","Every month, I save money in my bank account.","Every month, I save money in my bank account, so I can travel next year."],
-["call my best friend","I call my best friend.","On Fridays, I call my best friend after work.","On Fridays, I call my best friend after work because we love to share news."],
-["play soccer in the park","They play soccer in the park.","After school, they play soccer in the park near my house.","After school, they play soccer in the park near my house; similarly, I go running there."]];
-let ci=0;
-const setChunk=i=>{ci=i;$("chunk").textContent=CH[i][0];["c1","c2","c3"].forEach(id=>$(id).value="");$("fb1").innerHTML=""};
+/* station 1: each chunk has several models of 3 levels */
+const CH=[
+["take the dog for a walk",[
+ ["I take the dog for a walk.","Every morning, I take the dog for a walk in the park.","Every morning, I take the dog for a walk in the park because it helps me relax."],
+ ["My son takes the dog for a walk.","After school, my son takes the dog for a walk around the block.","After school, my son takes the dog for a walk around the block; as a result, the dog sleeps all night."],
+ ["We take the dog for a walk.","On Sundays, we take the dog for a walk by the river.","On Sundays, we take the dog for a walk by the river, although it is often very cold."]]],
+["clean the kitchen",[
+ ["My brother cleans the kitchen.","On Sundays, my brother cleans the kitchen after lunch.","On Sundays, my brother cleans the kitchen after lunch; as a result, the house feels fresh."],
+ ["I clean the kitchen.","Every night, I clean the kitchen before I go to bed.","Every night, I clean the kitchen before I go to bed because I hate a messy morning."],
+ ["They clean the kitchen.","Today, they clean the kitchen at the restaurant.","Today, they clean the kitchen at the restaurant; in fact, the inspector arrives tomorrow."]]],
+["pick up my sister",[
+ ["I pick up my sister.","Tonight, I pick up my sister at the airport at 6:30.","Tonight, I pick up my sister at the airport at 6:30, so I need to leave work early."],
+ ["I pick up my sister.","On Fridays, I pick up my sister from her dance class.","On Fridays, I pick up my sister from her dance class; however, today my dad will do it."]]],
+["practice English",[
+ ["I practice English.","Every night, I practice English for twenty minutes at my desk.","Every night, I practice English for twenty minutes at my desk because I want a better job."],
+ ["We practice English.","In the car, we practice English with podcasts.","In the car, we practice English with podcasts; in addition, we sing songs in English."],
+ ["She practices English.","At lunch, she practices English with a colleague from Canada.","At lunch, she practices English with a colleague from Canada; consequently, her confidence is growing."]]],
+["drink a cup of coffee",[
+ ["She drinks a cup of coffee.","At 7 a.m., she drinks a cup of coffee in the kitchen.","At 7 a.m., she drinks a cup of coffee in the kitchen; however, she never drinks it at night."],
+ ["I drink a cup of coffee.","After lunch, I drink a cup of coffee with my team.","After lunch, I drink a cup of coffee with my team; in my opinion, it is the best part of the day."]]],
+["read a good book",[
+ ["We read a good book.","On weekends, we read a good book in the garden.","On weekends, we read a good book in the garden; in fact, it is our favorite habit."],
+ ["He reads a good book.","Before bed, he reads a good book instead of his phone.","Before bed, he reads a good book instead of his phone; therefore, he sleeps better."]]],
+["make a decision",[
+ ["My boss makes a decision.","Today, my boss makes a decision in the meeting.","Today, my boss makes a decision in the meeting; therefore, the team can start the project."],
+ ["I make a decision.","Tomorrow, I make a decision about the new job.","Tomorrow, I make a decision about the new job, even though I am still a little nervous."]]],
+["save money",[
+ ["I save money.","Every month, I save money in my bank account.","Every month, I save money in my bank account, so I can travel next year."],
+ ["My parents save money.","Since January, my parents save money for a new house.","Since January, my parents save money for a new house; for example, they cook at home every day."]]],
+["call my best friend",[
+ ["I call my best friend.","On Fridays, I call my best friend after work.","On Fridays, I call my best friend after work because we love to share news."],
+ ["I call my best friend.","Tonight, I call my best friend in Spain.","Tonight, I call my best friend in Spain; similarly, she calls me every month."]]],
+["play soccer in the park",[
+ ["They play soccer in the park.","After school, they play soccer in the park near my house.","After school, they play soccer in the park near my house; similarly, I go running there."],
+ ["We play soccer in the park.","On Saturdays, we play soccer in the park with our neighbors.","On Saturdays, we play soccer in the park with our neighbors; above all, we have fun together."]]],
+["have a meeting",[
+ ["We have a meeting.","At ten, we have a meeting in the big room.","At ten, we have a meeting in the big room because the client wants changes."],
+ ["The team has a meeting.","Every Monday, the team has a meeting online.","Every Monday, the team has a meeting online; in other words, nobody needs to travel."]]],
+["cook dinner",[
+ ["My husband cooks dinner.","Tonight, my husband cooks dinner for the whole family.","Tonight, my husband cooks dinner for the whole family; besides, he makes a chocolate cake."],
+ ["I cook dinner.","On weekdays, I cook dinner at seven.","On weekdays, I cook dinner at seven, whereas on weekends we eat out."]]]
+];
+const GAL=[
+["wake up early","Personally, I wake up early because the house is quiet and I can think clearly.","Personalmente, me levanto temprano porque la casa está en silencio y puedo pensar con claridad."],
+["send an email","After the meeting, I send an email to the client; in addition, I call him to confirm.","Después de la reunión, envío un correo al cliente; además, lo llamo para confirmar."],
+["go to the gym","Even though I am tired, I go to the gym after work, so I feel strong the next day.","Aunque estoy cansado, voy al gimnasio después del trabajo, así que me siento fuerte al día siguiente."],
+["learn new words","Every day, I learn new words such as therefore, however and in fact.","Todos los días aprendo palabras nuevas como therefore, however e in fact."],
+["take a break","In my experience, I take a break every hour; as a result, I make fewer mistakes.","Según mi experiencia, tomo un descanso cada hora; como resultado, cometo menos errores."],
+["pay the bills","On the first day of the month, I pay the bills; otherwise, I forget them.","El primer día del mes pago las cuentas; si no, las olvido."],
+["watch a movie","On rainy nights, we watch a movie at home; similarly, my parents watch one at their house.","En noches de lluvia vemos una película en casa; de manera similar, mis padres ven una en su casa."],
+["ask for help","At work, I ask for help when I am stuck; in fact, it saves me hours.","En el trabajo pido ayuda cuando estoy atascado; de hecho, me ahorra horas."],
+["travel abroad","Next year, I travel abroad for the first time; for this reason, I am improving my English.","El próximo año viajo al exterior por primera vez; por esta razón, estoy mejorando mi inglés."],
+["give a presentation","Tomorrow, I give a presentation in English; nevertheless, I feel calm because I practiced a lot.","Mañana doy una presentación en inglés; no obstante, me siento tranquilo porque practiqué mucho."],
+["drink water","Clearly, I drink water every morning, since it gives me energy for the day.","Claramente, tomo agua cada mañana, ya que me da energía para el día."],
+["write in my journal","Before bed, I write in my journal; in other words, I organize my thoughts.","Antes de dormir escribo en mi diario; en otras palabras, organizo mis pensamientos."]
+];
+let ci=0,mi=0;
+const setChunk=i=>{ci=i;mi=0;$("chunk").textContent=CH[i][0];["c1","c2","c3"].forEach(id=>$(id).value="");$("fb1").innerHTML=""};
 $("newChunk").onclick=()=>setChunk((ci+1+Math.floor(Math.random()*(CH.length-1)))%CH.length);
 $("sayChunk").onclick=()=>say(CH[ci][0]);
 const has=(s,ch)=>{const key=ch.toLowerCase().split(" ").filter(w=>w.length>2);const low=s.toLowerCase();const n=key.filter(w=>low.includes(w.slice(0,Math.max(3,w.length-1)))).length;return n/key.length>=.6};
@@ -337,7 +522,11 @@ $("checkChunk").onclick=()=>{
  if(a&&b&&c){L.push('<span class="y">Your chunk grew into a strong sentence.</span>');star("chunk-"+ci)}
  $("fb1").innerHTML=L.join("");
 };
-$("modelChunk").onclick=()=>{const m=CH[ci];$("fb1").innerHTML=m.slice(1).map((s,i)=>`<span>Level ${i+1}: ${paint(s)}</span>`).join("")+'<div class="row"><button class="go" id="mSay">Listen</button></div>';$("mSay").onclick=()=>say(m.slice(1).join(" "))};
+$("modelChunk").onclick=()=>{const all=CH[ci][1],m=all[mi%all.length];mi++;
+ $("fb1").innerHTML=`<span style="color:#ffe94d">Model ${((mi-1)%all.length)+1} of ${all.length}</span>`+m.map((s,i)=>`<span>Level ${i+1}: ${paint(s)}</span>`).join("")+`<div class="row"><button class="go" id="mSay">Listen</button>${all.length>1?'<button class="ghost" id="mNext">Another model</button>':""}</div>`;
+ $("mSay").onclick=()=>say(m.join(" "));const n=$("mNext");if(n)n.onclick=$("modelChunk").onclick};
+$("gallery").innerHTML=GAL.map((g,i)=>`<div class="gcard"><span class="tag">${esc(g[0])}</span><div>${paint(g[1])}</div><div class="es2">${esc(g[2])}</div><button data-g="${i}">Listen</button></div>`).join("");
+$("gallery").onclick=e=>{const b=e.target.closest("button[data-g]");if(b)say(GAL[+b.dataset.g][1])};
 setChunk(0);
 
 /* station 2 */
@@ -428,6 +617,7 @@ function upd(){
  $("scoreNum").textContent=g.sc;$("lvlName").textContent=g.lv;
  $("checks").innerHTML=g.C.map(c=>`<li class="${c[0]?"y":""}">${esc(c[1])}</li>`).join("");
  $("legend").innerHTML=TB.filter(x=>g.cats.has(x.k)).map(x=>`<span style="background:${x.c}">${x.n}</span>`).join("");
+ $("pvGpt").href=GPT(`I'm a Spanish speaker learning English. Here is my P.R.E.P.S. paragraph (Point, Reason, Example, Point, Segue) about "${TOPICS[ti][0]}":\n\n${t}\n\nPlease correct my grammar, show the corrected version, suggest 2 better connectors, and explain my mistakes in simple English with a short Spanish note. Then ask me one question about the topic so I can answer by voice.`);
  $("pvWa").href="https://wa.me/?text="+encodeURIComponent("My P.R.E.P.S. paragraph ("+TOPICS[ti][0]+"):\n\n"+t+"\n\nStyle meter: "+g.sc+"/100");
  if(g.sc>=85)star("preps-"+ti);
 }
@@ -438,6 +628,35 @@ const MODEL={p1:"Today is perfect for a walk. If it does not rain, I will go to 
 $("showModel").onclick=()=>{const has=SL.some(s=>$("f-"+s[0]).value.trim());if(has&&$("showModel").dataset.c!=="1"){$("showModel").dataset.c="1";$("showModel").textContent="Tap again to replace my text";return}$("showModel").dataset.c="0";$("showModel").textContent="Model paragraph";setTopic(0);SL.forEach(s=>$("f-"+s[0]).value=MODEL[s[0]]);upd()};
 upd();
 
+/* paragraph library */
+const PL=[
+["Working from home","Opinion · Contrast · Conclusion",
+"In my opinion, working from home is a great option for many people. First, you save time because you do not travel to the office. In addition, you can organize your day and eat healthy food at home. However, it is not perfect. For instance, some people feel lonely, and others cannot separate work from family life. On the other hand, a good routine solves most of these problems. To sum up, working from home works well if you are disciplined.",
+"En mi opinión, trabajar desde casa es una gran opción para muchas personas. Primero, ahorras tiempo porque no viajas a la oficina. Además, puedes organizar tu día y comer comida sana en casa. Sin embargo, no es perfecto. Por ejemplo, algunas personas se sienten solas y otras no pueden separar el trabajo de la vida familiar. Por otro lado, una buena rutina resuelve la mayoría de estos problemas. En resumen, trabajar desde casa funciona bien si eres disciplinado."],
+["Why I learn English","Cause & Effect · Emphasis · Persuasion",
+"I believe English is the key to a bigger life. Many companies work with clients from other countries; therefore, they need people who can speak English. As a result, bilingual professionals earn better salaries. In fact, my cousin got a promotion after one year of classes. Besides, English opens the door to books, movies and travel. Clearly, it is not only a skill for work but also a tool for personal growth. For this reason, I practice a little every day.",
+"Creo que el inglés es la clave para una vida más grande. Muchas empresas trabajan con clientes de otros países; por lo tanto, necesitan personas que hablen inglés. Como resultado, los profesionales bilingües ganan mejores salarios. De hecho, mi primo consiguió un ascenso después de un año de clases. Además, el inglés abre la puerta a libros, películas y viajes. Claramente, no solo es una habilidad para el trabajo sino también una herramienta de crecimiento personal. Por esta razón, practico un poco todos los días."],
+["My perfect morning","Sequence · Addition · Cause",
+"My perfect morning starts at six. First, I drink a big glass of water because my body needs it after the night. Then, I meditate for ten minutes, so my mind feels calm. After that, I make a cup of Colombian coffee and read a few pages of a good book. Also, I write three goals for the day in my journal. Finally, I take a shower and leave home with energy. All in all, a good morning creates a good day.",
+"Mi mañana perfecta empieza a las seis. Primero, tomo un vaso grande de agua porque mi cuerpo lo necesita después de la noche. Luego, medito diez minutos, así que mi mente se siente tranquila. Después de eso, preparo una taza de café colombiano y leo algunas páginas de un buen libro. También escribo tres metas para el día en mi diario. Finalmente, me baño y salgo de casa con energía. En definitiva, una buena mañana crea un buen día."],
+["Social media","Contrast · Illustration · Opinion",
+"Social media is part of our lives, yet it has two faces. On the one hand, it connects us with family and friends who live far away. For example, I talk with my aunt in Miami every week. Moreover, it is a free way to learn and to promote a business. Nevertheless, it steals our attention. In my experience, one short video becomes two hours on the phone. Even so, I do not think we should delete it. What I mean is that we need clear limits.",
+"Las redes sociales son parte de nuestra vida, y aun así tienen dos caras. Por un lado, nos conectan con familiares y amigos que viven lejos. Por ejemplo, hablo con mi tía en Miami cada semana. Más aún, son una forma gratuita de aprender y de promocionar un negocio. No obstante, nos roban la atención. Según mi experiencia, un video corto se convierte en dos horas en el teléfono. Aun así, no creo que debamos borrarlas. Lo que quiero decir es que necesitamos límites claros."],
+["Saving money","Cause & Effect · Comparison · Emphasis",
+"Saving money is a habit, not a talent. Many people think they need a big salary; on the contrary, they need a small plan. In my case, I save ten percent of every payment. Similarly, my wife saves money from her small business. As a consequence of this habit, we paid for our first trip to Europe without debt. Above all, saving gives us peace of mind. Undoubtedly, small amounts become big results over time.",
+"Ahorrar dinero es un hábito, no un talento. Muchas personas creen que necesitan un gran salario; al contrario, necesitan un plan pequeño. En mi caso, ahorro el diez por ciento de cada pago. De manera similar, mi esposa ahorra dinero de su pequeño negocio. Como consecuencia de este hábito, pagamos nuestro primer viaje a Europa sin deudas. Sobre todo, ahorrar nos da tranquilidad. Sin duda, las cantidades pequeñas se convierten en grandes resultados con el tiempo."],
+["A walk in the park","P.R.E.P.S. · Confident",
+"Today is perfect for a walk. If it does not rain, I will go to the park. Walking in the park is healthy because it gives me fresh air and exercise. For instance, I can play soccer with my friends there, which helps me stay fit and happy. But if it rains, I will stay indoors. Staying home can be relaxing, and it gives me time to watch a movie or read a book. Therefore, no matter the weather, I can enjoy my day. Now, let me tell you about my plans for the weekend.",
+"Hoy es perfecto para caminar. Si no llueve, iré al parque. Caminar en el parque es saludable porque me da aire fresco y ejercicio. Por ejemplo, puedo jugar fútbol con mis amigos allí, lo que me ayuda a mantenerme en forma y feliz. Pero si llueve, me quedaré en casa. Quedarse en casa puede ser relajante y me da tiempo para ver una película o leer un libro. Por lo tanto, sin importar el clima, puedo disfrutar mi día. Ahora, déjame contarte mis planes para el fin de semana."]
+];
+$("plib").innerHTML=PL.map((p,i)=>{const n=new Set(find(p[2]).map(x=>x.k)).size;const ask=`I'm a Spanish speaker learning English. Let's have a speaking practice about this paragraph:\n\n"${p[2]}"\n\nAsk me 5 questions about it, one at a time. Wait for my answer, correct my mistakes briefly, and push me to use connectors like because, however, for example and in addition.`;
+ return `<article class="pcard" id="p${i}"><h3>${esc(p[0])}</h3><div class="focus">${esc(p[1])} · ${n} kinds of tools</div><div class="en">${paint(p[2])}</div><div class="esp">${esc(p[3])}</div><div class="row"><button class="go" data-a="say" data-i="${i}">Listen</button><button data-a="tr" data-i="${i}">Español</button><button data-a="use" data-i="${i}">Rewrite it</button><a class="btn gpt" href="${GPT(ask)}" target="_blank" rel="noopener">Talk about it</a></div></article>`}).join("");
+$("plib").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const i=+b.dataset.i,c=$("p"+i);
+ if(b.dataset.a==="say")say(PL[i][2]);
+ if(b.dataset.a==="tr"){c.classList.toggle("tr");b.textContent=c.classList.contains("tr")?"Hide Spanish":"Español"}
+ if(b.dataset.a==="use"){$("free").value=PL[i][2];st.free=PL[i][2];save();review();$("s5").scrollIntoView();toast("Change the ideas, keep the tools")}};
+$("fab").href=GPT("I'm a Spanish speaker learning English. Let's practice speaking now. Ask me one simple question at a time about my day, my work or my plans. Wait for my answer, correct my mistakes briefly, and help me build longer answers with connectors like because, however, for example, in addition and to sum up. Start with an easy question.");
+
 /* station 5 */
 const SELF=[["intro","Introduction: an intelligent first topic sentence."],["main","Main idea develop: facts or supported opinions."],["out","Outcome: closing arguments that finish the idea."],["read","I read my text out loud and corrected it."],["tools","I used tools from 3+ different cards."]];
 $("self").innerHTML=SELF.map(s=>`<label><input type="checkbox" data-s="${s[0]}" ${st.self[s[0]]?"checked":""}><span>${s[1]}</span></label>`).join("");
@@ -445,7 +664,7 @@ $("self").onchange=e=>{const c=e.target.closest("input");if(!c)return;st.self[c.
 $("free").value=st.free||"";
 $("free").addEventListener("input",()=>{st.free=$("free").value;save()});
 $("bring").onclick=()=>{const t=para();if(!t)return toast("Your P.R.E.P.S. paragraph is empty");$("free").value=t;st.free=t;save();review()};
-const STOP=new Set("the a an and to of in is it i my me you we he she they that this for on with at be are was it's can will not but so or as your have has do".split(" "));
+const STOP=new Set("the a an and to of in is it i my me you we he she they that this for on with at be are was it's can will not but so or as your have has do from about with this that they them their there some your when what will would could should very more most other into than".split(" "));
 function review(){
  const t=$("free").value.trim(),F=[];
  if(!t){$("flags").innerHTML="";$("freePv").innerHTML='<span class="ph">Your colored text appears here.</span>';return}
