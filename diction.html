@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronunciation Lab</title>
+<meta name="claude:search" content="Pronunciation Lab is a diction trainer for one English chunk: “How quickly would I discover fantastic shifts occurring in my voice while practicing the school exercise.” Learners breathe in with a guided ring, then say the whole chunk on one exhale while an animated mouth shows exaggerated lip, teeth and tongue positions word by word. It includes a model voice, a word-by-word mouth gym with IPA, a breath map with linking, a voice clarity check and a progress log. Deep claret and porcelain, luxury fashion type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f1ec,#12070a);--ink:light-dark(#24090f,#f6ece7);--mute:light-dark(#76565c,#bba2a7);--card:light-dark(#fffaf7,#1d0b10);--line:light-dark(#e6d8cf,#3b1f26);--cl:#4b0e1e;--cl2:#2e0712;--acc:#ff5a3c;--pearl:#f6e9e2;--accT:light-dark(#b8321c,#ff7a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(48px,7vw,88px) 0}
+.lede{color:var(--mute);max-width:64ch;margin:12px 0 0}
+button{font:600 15px/1 Manrope,sans-serif;min-height:44px;border-radius:999px;cursor:pointer;border:1px solid transparent;padding:0 20px;color:inherit;background:none}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--cl);color:#f8eee9;padding:0 0 clamp(40px,6vw,72px)}
+:root[data-theme=dark] .hero{background:var(--cl2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:var(--cl2)}}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #ffffff22}
+.top b{font-family:"Bodoni Moda",serif;font-size:22px;font-weight:600}
+.top span{font-size:13px;color:#e9c9c0}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(28px,5vw,56px)}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;color:#f3c3b6;margin:0 0 14px}
+.chunk{font-family:"Bodoni Moda",serif;font-size:clamp(30px,4.6vw,52px);line-height:1.12;margin:0}
+.wd{cursor:pointer;border-radius:6px;transition:color .2s,background .2s;padding:0 .04em;position:relative}
+.wd.s::after{content:"";position:absolute;left:50%;top:-.08em;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--acc)}
+.wd.on{color:#fff;background:var(--acc)}
+.wd.past{color:#e7b8ad}
+.phase{margin:26px 0 18px;display:flex;gap:16px;align-items:center;min-height:64px}
+.num{font-family:"Bodoni Moda",serif;font-size:56px;line-height:1;width:56px;text-align:center;color:var(--acc)}
+.ph b{display:block;font-size:18px}
+.ph small{font-size:14px;color:#ecc8bf}
+.seg{display:inline-flex;background:#00000033;border-radius:999px;padding:4px;flex-wrap:wrap;gap:2px}
+.seg button{min-height:38px;padding:0 14px;color:#f1d5ce;font-size:14px}
+.seg button[aria-pressed=true]{background:#f8eee9;color:var(--cl)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+.go{background:var(--acc);color:#fff;padding:0 26px;font-size:16px}
+.ghost{border-color:#ffffff55;color:#f8eee9}
+.rate{display:none;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rate.show{display:flex}
+.rate button{background:#f8eee9;color:var(--cl)}
+.note{font-size:13px;color:#e3bdb3;margin:14px 0 0}
+.stage{position:relative;width:min(100%,440px);margin:0 auto;aspect-ratio:1}
+.stage svg{width:100%;height:100%;display:block}
+#disc{transform-origin:220px 220px;transition:transform 4s cubic-bezier(.3,.1,.3,1)}
+.cue{text-align:center;font-size:15px;color:#f3d3ca;min-height:24px;margin-top:6px}
+.cue b{color:#fff;font-family:"Bodoni Moda",serif;font-size:20px;font-weight:500}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div class="top"><b>Pronunciation Lab</b><span>profgermandario · diction</span></div>
+  <div class="hg">
+   <div>
+    <p class="kick">Diction chunk · una sola respiración · toca cualquier palabra</p>
+    <p class="chunk" id="chunk"></p>
+    <div class="phase"><div class="num" id="num">4</div><div class="ph"><b id="phT">Listo para respirar</b><small id="phS">Inhala profundo, luego di todo el chunk en una sola exhalación.</small></div></div>
+    <div class="seg" role="group" aria-label="Tempo" id="tempo"></div>
+    <div class="ctl">
+     <button class="go" id="go">Respirar y hablar</button>
+     <button class="ghost" id="model">Escuchar modelo</button>
+     <button class="ghost" id="stop" hidden>Detener</button>
+    </div>
+    <div class="rate" id="rate"><span style="align-self:center;font-size:14px">¿Llegaste con aire a “exercise”?</span><button data-v="100">Sí, sobró</button><button data-v="60">Justo</button><button data-v="25">Me faltó</button></div>
+    <p class="note" id="mnote"></p>
+   </div>
+   <div>
+    <div class="stage">
+     <svg viewBox="0 0 440 440" aria-label="Boca animada y anillo de aire">
+      <circle cx="220" cy="220" r="200" fill="none" stroke="#ffffff1c" stroke-width="10"/>
+      <circle id="ring" cx="220" cy="220" r="200" fill="none" stroke="#ff5a3c" stroke-width="10" stroke-linecap="round" stroke-dasharray="1257" stroke-dashoffset="1257" transform="rotate(-90 220 220)"/>
+      <g id="disc"><circle cx="220" cy="220" r="176" fill="#f6e9e2"/><circle cx="220" cy="220" r="176" fill="none" stroke="#e7cfc4" stroke-width="2"/><g id="heroM" transform="translate(70 110)"></g></g>
+     </svg>
+    </div>
+    <div class="cue" id="cue">El anillo es tu aire: se llena al inhalar y se vacía mientras hablas.</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s;font:inherit;color:inherit;min-height:0}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card svg{width:100%;height:96px;background:var(--pearl);border-radius:12px}
+.cw{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cw b{font-family:"Bodoni Moda",serif;font-size:26px;font-weight:500}
+.cw i{font-style:normal;color:var(--accT);font-size:15px}
+.card p{margin:0;font-size:15px}
+.trap{font-size:13px;color:var(--mute)}
+.trap em{font-style:normal;color:var(--accT);font-weight:700}
+</style>
+<section id="gym">
+ <div class="wrap">
+  <h2>Exagera la boca, palabra por palabra</h2>
+  <p class="lede">Toca cada tarjeta: la boca hace la secuencia y escuchas la palabra lenta. Copia el movimiento el doble de grande de lo que te parece natural; la exageración entrena el músculo, la velocidad llega después.</p>
+  <div class="grid" id="cards"></div>
+ </div>
+</section>
+
+<style>
+.map{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);margin-top:28px;display:grid;gap:18px}
+.grp small{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.bar{display:flex;gap:3px}
+.sg{flex:var(--f) 1 auto;background:color-mix(in srgb,var(--cl) 14%,transparent);border-radius:8px;padding:10px 6px;text-align:center;font-size:14px;font-weight:600;white-space:nowrap}
+.sg.s{background:var(--cl);color:#fbefe9}
+.sg sup{color:var(--acc);font-size:15px;margin-left:2px}
+.flow{font-size:13px;color:var(--accT);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;background:var(--card)}
+.links b{color:var(--accT)}
+</style>
+<section id="map" style="padding-top:0">
+ <div class="wrap">
+  <h2>Un solo aliento: así se reparte el aire</h2>
+  <p class="lede">27 sílabas sin respirar en medio. Cada bloque crece según sus sílabas; los oscuros llevan el acento y reciben más aire y más boca. Entre grupos no hay pausa: solo una pequeña bajada de tono, y el aire sigue saliendo.</p>
+  <div class="map" id="bars"></div>
+  <div class="links" id="links"></div>
+ </div>
+</section>
+
+<style>
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+@media(max-width:800px){.chk{grid-template-columns:minmax(0,1fr)}}
+.mic{width:120px;height:120px;border-radius:50%;background:var(--cl);color:#fff;font-size:15px;padding:0;display:grid;place-items:center;text-align:center;line-height:1.2}
+.mic.live{background:var(--acc);box-shadow:0 0 0 12px color-mix(in srgb,var(--acc) 25%,transparent)}
+.heard{min-height:56px;font-size:17px;color:var(--mute);margin:18px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:7px 13px;font-size:15px;font-weight:600;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.chip.ok{background:var(--cl);color:#fbefe9}
+.chip.miss{background:transparent;border:1.5px dashed var(--acc);color:var(--accT)}
+.score{display:flex;gap:28px;margin-bottom:18px;flex-wrap:wrap}
+.score div b{display:block;font-family:"Bodoni Moda",serif;font-size:48px;font-weight:500;line-height:1}
+.score div span{font-size:13px;color:var(--mute)}
+.nomic{font-size:15px;color:var(--mute);border-left:3px solid var(--acc);padding-left:14px}
+</style>
+<section id="check" style="padding-top:0">
+ <div class="wrap">
+  <h2>¿Te entiende una máquina? Prueba de claridad</h2>
+  <p class="lede">Inhala, toca el micrófono y di el chunk completo en una sola exhalación. El reconocimiento de voz marca qué palabras llegaron claras. Mide inteligibilidad, no acento: si “voice” sale como “boys”, la <b>v</b> necesita más dientes sobre el labio.</p>
+  <div class="chk">
+   <div>
+    <div id="micbox" hidden><button class="mic" id="mic">Toca y<br>habla</button><p class="heard" id="heard">Tu frase aparecerá aquí.</p></div>
+    <p class="nomic" id="nomic">La prueba por voz se activa en Chrome o en la app de escritorio de Claude. Mientras tanto, usa la autoevaluación de aire después de cada ronda en el ejercicio de arriba.</p>
+   </div>
+   <div><div class="score"><div><b id="cScore">—</b><span>palabras claras</span></div><div><b id="cTime">—</b><span>segundos de voz</span></div></div><div class="chips" id="chips"></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.prog{background:var(--cl);color:#f8eee9}
+:root[data-theme=dark] .prog{background:var(--cl2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .prog{background:var(--cl2)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats b{display:block;font-family:"Bodoni Moda",serif;font-size:clamp(40px,6vw,64px);font-weight:500;line-height:1}
+.stats span{font-size:14px;color:#ecc8bf}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;margin-top:34px;border-bottom:1px solid #ffffff33;padding-bottom:2px}
+.chart i{flex:1;border-radius:6px 6px 2px 2px;background:var(--acc);min-height:4px;max-width:44px}
+.chart i.c{background:#f6e9e2}
+.empty{color:#ecc8bf;align-self:center;margin:auto}
+.cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:#ecc8bf;margin-top:10px}
+.cap button{border-color:#ffffff44;color:#f8eee9;min-height:40px;font-size:13px}
+</style>
+<section class="prog" id="prog">
+ <div class="wrap">
+  <h2>Tus cambios, ronda tras ronda</h2>
+  <p class="lede" style="color:#ecc8bf">Cada ronda queda registrada en este navegador. Lo que buscas: barras que suben y “Me faltó” que desaparece.</p>
+  <div class="stats" id="stats"></div>
+  <div class="chart" id="chart"></div>
+  <div class="cap"><span>Coral: aire en el ejercicio · Perla: claridad de voz · últimas 20 rondas</span><button id="reset">Borrar historial</button></div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:3px solid var(--acc);padding-top:14px}
+.steps h3{font-size:24px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+footer{padding:28px 0 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+<section>
+ <div class="wrap">
+  <h2>El método en cuatro movimientos</h2>
+  <div class="steps">
+   <div><h3>Respira bajo</h3><p>Inhala por la nariz 4 segundos llenando el abdomen, no los hombros. El pecho quieto, la barriga se expande.</p></div>
+   <div><h3>Exagera</h3><p>Labios redondos que casi besan en <b>would</b> y <b>school</b>; dientes sobre el labio en <b>f</b> y <b>v</b>; mandíbula abierta en <b>fantastic</b>.</p></div>
+   <div><h3>Administra el aire</h3><p>Suelta el aire solo a través de las palabras. Nada se escapa antes de “How”, y debe quedar aire para el <b>z</b> final de “exercise”.</p></div>
+   <div><h3>Acelera sin perder forma</h3><p>Exagerado → Controlado → Fluido. Sube de tempo solo cuando respondas “Sí, sobró” tres veces seguidas.</p></div>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">Pronunciation Lab · profgermandario · Historial guardado solo en este dispositivo.</div></footer>
+
+<script>
+{
+const CH="How quickly would I discover fantastic shifts occurring in my voice while practicing the school exercise.";
+const W=[
+{w:"How",ipa:"haʊ",y:1,s:0,v:["open","round"],k:"open",c:"Abre la mandíbula grande y ciérrala hacia una “u”.",t:""},
+{w:"quickly",ipa:"ˈkwɪk.li",y:2,s:1,v:["round","spread","teeth","spread"],k:"round",c:"Labios en beso para /kw/, luego sonrisa en /ɪ/.",t:"No es “cuikli”: la /ɪ/ es corta y relajada."},
+{w:"would",ipa:"wʊd",y:1,s:0,v:["round","oval","teeth"],k:"round",c:"Labios redondos y adelante; la l no suena.",t:"Trampa: pronunciar la <em>l</em>."},
+{w:"I",ipa:"aɪ",y:1,s:0,v:["wide","spread"],k:"wide",c:"Mandíbula abajo en /a/ y deslízate a una sonrisa.",t:"Une “would‿I”: suena “wu-dai”."},
+{w:"discover",ipa:"dɪˈskʌv.ɚ",y:3,s:1,v:["spread","teeth","open","bite","r"],k:"bite",c:"Acento en CUV. En /v/ los dientes de arriba muerden el labio de abajo y vibra.",t:"Trampa: <em>b</em> en lugar de v."},
+{w:"fantastic",ipa:"fænˈtæs.tɪk",y:3,s:1,v:["bite","open","teeth","open","teeth","spread"],k:"open",c:"/æ/ es una a muy abierta, con la boca casi en sonrisa. Acento en TAS.",t:"Abre más de lo que harías en español."},
+{w:"shifts",ipa:"ʃɪfts",y:1,s:1,v:["sh","spread","bite","teeth"],k:"sh",c:"Labios hacia adelante en /ʃ/, como pidiendo silencio. Termina con /f-t-s/ completo.",t:"Trampa: decir <em>ch</em> o perder la /t/."},
+{w:"occurring",ipa:"əˈkɝː.ɪŋ",y:3,s:1,v:["oval","r","spread"],k:"r",c:"La r americana: lengua atrás, sin tocar el paladar. La -ing termina en la nariz.",t:"Une “shifts‿occurring”: la s pasa a la o."},
+{w:"in",ipa:"ɪn",y:1,s:0,v:["spread"],k:"spread",c:"Corta y suave; casi desaparece.",t:""},
+{w:"my",ipa:"maɪ",y:1,s:0,v:["press","wide","spread"],k:"press",c:"Labios apretados en /m/, luego abre ancho.",t:""},
+{w:"voice",ipa:"vɔɪs",y:1,s:1,v:["bite","oval","spread","teeth"],k:"bite",c:"Dientes sobre el labio y zumbido antes de abrir en /ɔɪ/.",t:"Trampa: “boice”. Sin vibración no hay <em>v</em>."},
+{w:"while",ipa:"waɪl",y:1,s:0,v:["round","wide","spread"],k:"round",c:"Empieza en beso /w/, abre en /aɪ/, cierra con una l oscura.",t:""},
+{w:"practicing",ipa:"ˈpræk.tɪ.sɪŋ",y:3,s:1,v:["press","r","open","teeth","spread","teeth","spread"],k:"press",c:"La /p/ explota con un soplo de aire. Acento en PRAC.",t:"Pon la mano frente a la boca: debes sentir el soplo."},
+{w:"the",ipa:"ðə",y:1,s:0,v:["th","rest"],k:"th",c:"Punta de la lengua entre los dientes, con vibración.",t:"Trampa: decir <em>de</em>."},
+{w:"school",ipa:"skuːl",y:1,s:1,v:["teeth","round","round","oval"],k:"round",c:"Empieza directo en /s/; labios muy redondos y largos en /uː/.",t:"Trampa: “<em>e</em>school”. No hay e al inicio."},
+{w:"exercise",ipa:"ˈek.sɚ.saɪz",y:3,s:1,v:["spread","teeth","r","wide","teeth"],k:"spread",c:"Acento en EX. Termina con /z/ que zumba: guarda aire para ella.",t:"Une “school‿exercise”: la l pasa a la e."}
+];
+const G=[[0,5],[5,11],[11,16]];
+const TEMPO=[{n:"Exagerado",s:14,r:.72},{n:"Controlado",s:9,r:.88},{n:"Fluido",s:5.5,r:1}];
+const V={rest:{h:.06},open:{w:.95,h:.95,p:.1,tt:1,tb:.7,tg:.7},wide:{w:1.1,h:.75,tt:1,tb:.8,tg:.5},spread:{w:1.2,h:.32,tt:1,tb:1,tg:.3},round:{w:.5,h:.42,p:1,tg:.4},oval:{w:.72,h:.62,p:.55,tt:.6,tb:.3,tg:.5},bite:{w:1.02,h:.26,tt:1,b:1},press:{w:.98,h:0,p:.25},th:{w:1,h:.3,tt:1,tb:1,o:1},sh:{w:.68,h:.32,p:.85,tt:1,tb:1},teeth:{w:1.12,h:.13,tt:1,tb:1},r:{w:.72,h:.34,p:.65,tt:.4,tg:.6}};
+const KEYS=["w","h","p","tt","tb","tg","o","b"];
+const vz=k=>{const v=V[k]||V.rest;const o={};KEYS.forEach(x=>o[x]=v[x]??(x=="w"?1:0));return o};
+const $=id=>document.getElementById(id);
+let tempo=1,tts=null,dict=null,uid=0;
+const store={get(){try{return JSON.parse(localStorage.getItem("plab.v1"))||[]}catch(e){return[]}},set(a){try{localStorage.setItem("plab.v1",JSON.stringify(a.slice(-300)))}catch(e){}}};
+
+/* mouth engine */
+const mouths=[];let raf=0;
+function mkMouth(host,key){
+ const id="cl"+(uid++);
+ host.innerHTML=`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8475f"/><stop offset="1" stop-color="#861c33"/></linearGradient><clipPath id="${id}"><path/></clipPath></defs><path class="cv" fill="#2a0509"/><g clip-path="url(#${id})"><rect class="tt" fill="#fbf7f2" rx="3"/><rect class="tb" fill="#efe8e0" rx="3"/><ellipse class="tg" fill="#cf5566"/></g><path class="lp" fill="url(#g${id})" fill-rule="evenodd" stroke="#6d1528" stroke-width="1.2"/>`;
+ const m={el:host,clip:host.querySelector("clipPath path"),cv:host.querySelector(".cv"),tt:host.querySelector(".tt"),tb:host.querySelector(".tb"),tg:host.querySelector(".tg"),lp:host.querySelector(".lp"),c:vz(key),t:vz(key),tm:[]};
+ mouths.push(m);draw(m);return m;
+}
+function draw(m){
+ const {w,h,p,tt,tb,tg,o,b}=m.c,cx=150,cy=110,Wd=78*w,H=40*h,L=13+9*p,iw=Wd*(.86-.1*p),k=H*1.33;
+ const outer=`M${cx-Wd} ${cy}C${cx-Wd*.62} ${cy-H-L*1.35} ${cx-Wd*.22} ${cy-H-L*1.25} ${cx} ${cy-H-L*.75}C${cx+Wd*.22} ${cy-H-L*1.25} ${cx+Wd*.62} ${cy-H-L*1.35} ${cx+Wd} ${cy}C${cx+Wd*.6} ${cy+H+L*1.6} ${cx-Wd*.6} ${cy+H+L*1.6} ${cx-Wd} ${cy}Z`;
+ const inner=`M${cx-iw} ${cy}C${cx-iw*.55} ${cy-k} ${cx+iw*.55} ${cy-k} ${cx+iw} ${cy}C${cx+iw*.55} ${cy+k} ${cx-iw*.55} ${cy+k} ${cx-iw} ${cy}Z`;
+ m.clip.setAttribute("d",inner);m.cv.setAttribute("d",inner);m.lp.setAttribute("d",outer+inner);
+ const th=(8+4*h)*tt+b*H*2;
+ at(m.tt,{x:cx-iw*.7,y:cy-H-1,width:iw*1.4,height:Math.max(0,th)});
+ at(m.tb,{x:cx-iw*.6,y:cy+H-7*tb,width:iw*1.2,height:Math.max(0,7*tb+1)});
+ at(m.tg,{cx:cx,cy:(cy+H*.72)*(1-o)+(cy+1)*o,rx:Math.max(0,iw*(.55-.2*o)),ry:Math.max(0,H*.42*tg*(1-o)+6*o)});
+}
+function at(el,a){for(const k in a)el.setAttribute(k,a[k].toFixed?a[k].toFixed(1):a[k])}
+function tick(){let busy=false;for(const m of mouths){let d=0;for(const k of KEYS){const df=m.t[k]-m.c[k];m.c[k]+=df*.3;d+=Math.abs(df)}if(d>.004){busy=true;draw(m)}}raf=busy?requestAnimationFrame(tick):0}
+function setV(m,k){m.t=vz(k);if(!raf)raf=requestAnimationFrame(tick)}
+function seq(m,list,ms,end){m.tm.forEach(clearTimeout);m.tm=[];const st=ms/list.length;list.forEach((k,i)=>m.tm.push(setTimeout(()=>setV(m,k),i*st)));if(end)m.tm.push(setTimeout(()=>setV(m,end),ms))}
+
+/* hero */
+$("chunk").innerHTML=W.map((x,i)=>`<span class="wd${x.s?" s":""}" data-i="${i}">${x.w}</span>`).join(" ")+".";
+const wds=[...document.querySelectorAll(".wd")];
+const hero=mkMouth($("heroM"),"rest");$("heroM").setAttribute("transform","translate(70 110)");
+$("tempo").innerHTML=TEMPO.map((t,i)=>`<button aria-pressed="${i==tempo}" data-i="${i}">${t.n} · ${t.s}s</button>`).join("");
+const ring=$("ring"),disc=$("disc"),C=1257;
+function phase(n,t,s){$("num").textContent=n;$("phT").textContent=t;$("phS").textContent=s}
+function mark(i){wds.forEach((e,j)=>{e.classList.toggle("on",j==i);e.classList.toggle("past",i>=0&&j<i)})}
+function markRange(a,b){wds.forEach((e,j)=>{e.classList.toggle("on",j>=a&&j<b);e.classList.toggle("past",j<a)})}
+function cue(i){const x=W[i];$("cue").innerHTML=`<b>${x.w}</b> /${x.ipa}/ · ${x.c}`}
+function ringTo(f,s){ring.style.transition=`stroke-dashoffset ${s}s linear`;ring.style.strokeDashoffset=C*(1-f)}
+let run=0;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function busy(on){$("stop").hidden=!on;$("go").disabled=on}
+async function drill(){
+ const my=++run;stopVoice();busy(true);$("rate").classList.remove("show");mark(-1);
+ const T=TEMPO[tempo];
+ ringTo(0,.4);disc.style.transform="scale(.9)";await sleep(500);if(my!=run)return;
+ disc.style.transition="transform 4s cubic-bezier(.3,.1,.3,1)";disc.style.transform="scale(1.04)";ringTo(1,4);setV(hero,"round");
+ for(let n=4;n>0;n--){phase(n,"Inhala por la nariz","Llena el abdomen, hombros quietos.");await sleep(1000);if(my!=run)return}
+ setV(hero,"press");
+ for(let n=2;n>0;n--){phase(n,"Sostén","Relaja la garganta. Prepara los labios para “How”.");await sleep(1000);if(my!=run)return}
+ phase("▸","Habla en una sola exhalación","Exagera cada movimiento; el aire sale solo con las palabras.");
+ ringTo(0,T.s);disc.style.transition=`transform ${T.s}s linear`;disc.style.transform="scale(.94)";
+ const tot=W.reduce((a,x)=>a+x.y+(x.s?.6:0),0);
+ for(let i=0;i<W.length;i++){
+  const d=T.s*1000*(W[i].y+(W[i].s?.6:0))/tot;mark(i);cue(i);seq(hero,W[i].v,d*.9);await sleep(d);if(my!=run)return;
+ }
+ mark(16);setV(hero,"rest");phase("✓","Ronda completa","Califica tu aire para registrar el cambio.");
+ $("rate").classList.add("show");busy(false);
+}
+function halt(){run++;stopVoice();busy(false);ringTo(0,.6);disc.style.transition="transform .6s";disc.style.transform="scale(1)";mark(-1);setV(hero,"rest");phase(4,"Listo para respirar","Inhala profundo, luego di todo el chunk en una sola exhalación.")}
+$("go").onclick=drill;$("stop").onclick=halt;
+$("tempo").onclick=e=>{const b=e.target.closest("button");if(!b)return;tempo=+b.dataset.i;[...$("tempo").children].forEach(x=>x.setAttribute("aria-pressed",x==b))};
+$("rate").onclick=e=>{const b=e.target.closest("button");if(!b)return;log("drill",+b.dataset.v);$("rate").classList.remove("show");phase(4,"Otra ronda","Repite. Busca tres “Sí, sobró” seguidos antes de subir el tempo.");mark(-1)};
+
+/* voice */
+let synthU=null;
+function stopVoice(){try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+async function say(text,rate,onLine){
+ if(tts){try{await tts.speak(text,{rate:Math.max(.7,rate),language:"en",voice:"rounded"})}catch(e){}return}
+ if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(typeof text=="string"?text:text.map(l=>l.text).join(" "));u.lang="en-US";u.rate=rate;synthU=u;
+  const en=speechSynthesis.getVoices().find(v=>/en-US/.test(v.lang));if(en)u.voice=en;
+  if(onLine)u.onboundary=onLine;speechSynthesis.speak(u);return new Promise(r=>{u.onend=r;u.onerror=r})}
+ $("mnote").textContent="Este navegador no tiene voz disponible. Lee el chunk siguiendo la boca animada.";
+}
+const offs=[];{let p=0;W.forEach(x=>{const i=CH.indexOf(x.w,p);offs.push(i);p=i+x.w.length})}
+async function model(){
+ halt();const T=TEMPO[tempo];phase("♪","Escucha el modelo","Observa la boca y los acentos; luego repite tú.");$("stop").hidden=false;
+ if(tts){
+  const lines=tempo==0?W.map((x,i)=>({text:x.w,id:"w"+i,language:"en"})):G.map((g,i)=>({text:W.slice(g[0],g[1]).map(x=>x.w).join(" "),id:"g"+i,language:"en"}));
+  try{await tts.speak(lines,{rate:Math.max(.7,T.r),voice:"rounded"})}catch(e){}
+ }else{
+  await say(CH,T.r,e=>{if(e.name&&e.name!="word")return;let i=offs.findIndex((o,j)=>e.charIndex>=o&&(j==15||e.charIndex<offs[j+1]));if(i<0)return;mark(i);cue(i);seq(hero,W[i].v,380/T.r)});
+ }
+ mark(-1);setV(hero,"rest");$("stop").hidden=true;phase(4,"Tu turno","Pulsa Respirar y hablar e imita lo que oíste.");
+}
+function onLine({id}){
+ if(!id)return;const T=TEMPO[tempo];
+ if(id[0]=="w"){const i=+id.slice(1);mark(i);cue(i);seq(hero,W[i].v,520/T.r)}
+ else{const g=G[+id.slice(1)];markRange(g[0],g[1]);let t=0;for(let i=g[0];i<g[1];i++){const d=W[i].y*230/T.r;const j=i;hero.tm.push(setTimeout(()=>{cue(j);seq(hero,W[j].v,d*.9)},t));t+=d}}
+}
+$("model").onclick=model;
+wds.forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if($("go").disabled)return;mark(i);cue(i);seq(hero,W[i].v,1100,"rest");say(W[i].w,.72)});
+
+/* gym */
+$("cards").innerHTML=W.map((x,i)=>`<button class="card" data-i="${i}"><svg viewBox="40 40 220 140"><g class="mm"></g></svg><div class="cw"><b>${x.w}</b><i>/${x.ipa}/</i></div><p>${x.c}</p>${x.t?`<div class="trap">${x.t}</div>`:""}</button>`).join("");
+const cm=[...document.querySelectorAll(".card .mm")].map((g,i)=>mkMouth(g,W[i].k));
+$("cards").onclick=e=>{const b=e.target.closest(".card");if(!b)return;const i=+b.dataset.i;seq(cm[i],W[i].v,1200,W[i].k);say(W[i].w,.72)};
+
+/* map */
+$("bars").innerHTML=G.map((g,n)=>`<div class="grp"><small>Grupo ${n+1}${n<2?" · sigue sin respirar ↘":" · aquí sí termina el aire"}</small><div class="bar">${W.slice(g[0],g[1]).map(x=>`<div class="sg${x.s?" s":""}" style="--f:${x.y}">${x.w}${x.s?"<sup>•</sup>":""}</div>`).join("")}</div></div>`).join("");
+$("links").innerHTML=[["would‿I","wu-dai"],["shifts‿occurring","shif-tso-curring"],["occurring‿in","o-cu-rrin-gin"],["school‿exercise","schoo-lexercise"]].map(l=>`<span><b>${l[0]}</b> → “${l[1]}”</span>`).join("");
+
+/* clarity */
+const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
+const TW=W.map(x=>x.w.toLowerCase());
+function align(h){const n=TW.length,m=h.length,d=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=TW[i]==h[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);const ok=Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(TW[i]==h[j]){ok[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return ok}
+function chips(ok){$("chips").innerHTML=W.map((x,i)=>`<span class="chip ${ok?ok[i]?"ok":"miss":""}">${x.w}</span>`).join("")}
+chips(null);
+let heard="",part="",t0=0,t1=0,listening=false;
+function showHeard(){const s=(heard+" "+part).trim();$("heard").textContent=s||"Escuchando…"}
+function evaluate(){const h=norm(heard);if(!h.length){$("heard").textContent="No se escuchó nada. Acércate al micrófono e inténtalo de nuevo.";return}
+ const ok=align(h),n=ok.filter(Boolean).length,pc=Math.round(n/16*100),sec=t1>t0?((t1-t0)/1000):0;
+ chips(ok);$("cScore").textContent=n+"/16";$("cTime").textContent=sec?sec.toFixed(1):"—";log("check",pc)}
+function wire(){
+ $("micbox").hidden=false;$("nomic").hidden=true;
+ dict.onPartial(({text})=>{if(!t0)t0=Date.now();part=text;showHeard()});
+ dict.onFinal(({text})=>{if(!t0)t0=Date.now();t1=Date.now();heard+=" "+text;part="";showHeard()});
+ dict.onState(({state})=>{listening=state=="listening";$("mic").classList.toggle("live",listening);$("mic").innerHTML=listening?"Toca para<br>terminar":"Toca y<br>habla";if(!listening&&state=="idle"&&(heard||part)){if(part){heard+=" "+part;part=""}evaluate()}});
+ $("mic").onclick=()=>{if(listening){dict.stop().catch(()=>{});return}heard="";part="";t0=0;t1=0;$("heard").textContent="Inhala… y habla.";chips(null);
+  dict.start().catch(e=>{const c=e&&(e.code||e.message||e);if(c=="not_granted"){$("micbox").hidden=true;$("nomic").hidden=false;$("nomic").textContent="El micrófono quedó desactivado. Usa la autoevaluación de aire en el ejercicio de arriba."}})};
+}
+
+/* progress */
+function dk(t){const d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function log(k,v){const a=store.get();a.push({d:Date.now(),k,v,tp:tempo});store.set(a);render()}
+function render(){
+ const a=store.get(),today=dk(Date.now());
+ const tdy=a.filter(x=>dk(x.d)==today).length,chk=a.filter(x=>x.k=="check"),best=chk.length?Math.max(...chk.map(x=>x.v))+"%":"—";
+ const days=new Set(a.map(x=>dk(x.d)));let st=0,d=new Date();if(!days.has(dk(d)))d.setDate(d.getDate()-1);while(days.has(dk(d))){st++;d.setDate(d.getDate()-1)}
+ $("stats").innerHTML=[[tdy,"rondas hoy"],[a.length,"rondas en total"],[best,"mejor claridad"],[st,st==1?"día seguido":"días seguidos"]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+ const l=a.slice(-20);
+ $("chart").innerHTML=l.length?l.map(x=>`<i class="${x.k=="check"?"c":""}" style="height:${Math.max(3,x.v)}%" title="${x.k=="check"?"Claridad":"Aire"} ${x.v}%"></i>`).join(""):`<span class="empty">Tu primera ronda aparecerá aquí.</span>`;
+}
+let armed=false;
+$("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="¿Seguro? Toca otra vez";setTimeout(()=>{armed=false;$("reset").textContent="Borrar historial"},3000);return}store.set([]);armed=false;$("reset").textContent="Borrar historial";render()};
+render();
+
+/* capabilities */
+if(window.claude&&claude.use){
+ claude.use("tts").then(t=>{if(t){tts=t;try{t.onLine(onLine)}catch(e){}}}).catch(()=>{});
+ claude.use("dictation").then(d=>{if(d){dict=d;wire()}}).catch(()=>{});
+}
+document.addEventListener("keydown",e=>{if(e.target.closest("button,input"))return;if(e.code=="Space"){e.preventDefault();$("go").disabled?halt():drill()}});
+}
+</script>
+</body>
+</html>
