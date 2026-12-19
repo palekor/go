@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Language" content="en">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Schwa /ə/ – Natural English Pronunciation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Fraunces:ital,wght@0,600;1,600;1,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060d;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--ink:#f4efe6;--mute:#a8a1c6;--gold:#f5b942;--gold2:#ffdc8a;--fire:#ef7d22;--violet:#8b5cf6;--coral:#ff6b6b;--bad:#ff6b6b;--ok:#5ee0a0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.6 Figtree,"DM Sans","Segoe UI",system-ui,sans-serif;background:radial-gradient(900px 600px at 10% -5%,rgba(139,92,246,.30),transparent 62%),radial-gradient(800px 600px at 100% 16%,rgba(255,107,107,.15),transparent 62%),radial-gradient(700px 520px at 0 100%,rgba(245,185,66,.10),transparent 62%),var(--bg);background-repeat:no-repeat;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:0 18px 80px}
+h1,h2{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:800;letter-spacing:.05em;margin:0;line-height:1.1}
+h1{font-size:clamp(40px,10.5vw,76px);background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--fire));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(22px,5.5vw,28px);color:var(--gold2);margin:58px 0 8px}
+h2::after{content:"";display:block;width:56px;height:2px;margin-top:12px;background:linear-gradient(90deg,var(--violet),var(--gold))}
+.hero{padding:46px 0 26px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.sym{font:italic 700 clamp(70px,18vw,130px)/1 Fraunces,Georgia,serif;background:linear-gradient(180deg,var(--gold2),var(--fire));-webkit-background-clip:text;background-clip:text;color:transparent;border:0;padding:0 10px;min-height:0;cursor:pointer;filter:drop-shadow(0 0 22px rgba(245,185,66,.45))}
+.sym:hover{border:0}
+.lead{font:italic 600 clamp(19px,4.6vw,25px)/1.35 Fraunces,Georgia,serif;margin:16px 0 0;max-width:30ch;color:var(--ink)}
+.lead::before{content:"";display:block;width:64px;height:3px;border-radius:2px;margin-bottom:14px;background:linear-gradient(90deg,var(--coral),var(--gold))}
+p.sub{color:var(--mute);margin:0 0 18px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(7,6,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:15px}
+.bar select{background:#150f2a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px;max-width:200px;font:inherit}
+.bar .sc{margin-left:auto;color:var(--gold2);font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:9px 14px;min-height:44px;transition:border-color .15s,background .15s,transform .15s}
+button:hover{border-color:var(--gold)}
+button:active{transform:scale(.97)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.play{background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,var(--fire));color:#1a1020;font-weight:700;border:0;border-radius:999px;min-width:46px;box-shadow:0 0 18px rgba(245,185,66,.28)}
+.play:hover{box-shadow:0 0 26px rgba(245,185,66,.5)}
+.on{border-color:var(--violet);background:rgba(139,92,246,.3)}
+.ok{border-color:var(--ok)!important;background:rgba(94,224,160,.14)!important}
+.bad{border-color:var(--bad)!important;background:rgba(255,107,107,.16)!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.facts{display:grid;gap:12px}
+.facts div{border-left:3px solid;border-image:linear-gradient(180deg,var(--gold),var(--violet)) 1;padding:2px 0 2px 16px}
+.facts b{color:var(--gold2)}
+.es{color:var(--mute);border-left:3px solid var(--coral);padding-left:16px;margin:18px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.row .w{font:600 23px Fraunces,Georgia,serif;min-width:110px}
+.ipa{color:var(--mute);font-family:"Segoe UI Symbol","Lucida Sans Unicode",sans-serif}
+.s{color:var(--gold2);font-weight:800;text-shadow:0 0 14px rgba(245,185,66,.55);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.chip{font-size:20px;font-weight:600}
+.msg{font-weight:700;min-width:90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.sent{font:600 20px/1.4 Fraunces,Georgia,serif}.resp{color:var(--mute);font-size:18px;margin:2px 0 8px}
+.tt{font:italic 600 21px/1.4 Fraunces,Georgia,serif}
+footer{margin-top:54px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+footer b{font-family:Cinzel,Georgia,serif;letter-spacing:.08em;color:var(--gold2)}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div>
+    <h1>The schwa</h1>
+    <p class="lead">Key to natural pronunciation. Natives use it all the time.</p>
+  </div>
+  <button class="sym" data-say="uh" aria-label="Hear the schwa sound">/ə/</button>
+</header>
+
+<div class="bar" role="region" aria-label="Audio settings">
+  <button id="slow" aria-pressed="false">🐢 Slow audio: off</button>
+  <label>Voice <select id="voice" aria-label="English voice"></select></label>
+  <span class="sc" id="score">Score 0 / 0</span>
+</div>
+<p id="novoice" class="sub" hidden>Your browser has no speech engine. Open this page in Chrome, Edge or Safari to hear the audio.</p>
+
+<h2>What is it?</h2>
+<p class="sub">The most common vowel sound in English. Press 🔊 on every example.</p>
+<div class="card facts">
+  <div><b>Short.</b> It lasts a fraction of a second. Do not hold it.</div>
+  <div><b>Relaxed.</b> Jaw loose, lips neutral, tongue in the middle. It is the sound you make when you are thinking: “uh…”.</div>
+  <div><b>Unstressed only.</b> It lives in syllables that are NOT the strong beat of the word.</div>
+  <div><b>Any vowel letter.</b> a, e, i, o or u can all turn into /ə/. Spelling will not help you. Rhythm will.</div>
+</div>
+<p class="es" lang="es">En español cada vocal suena clara: a-e-i-o-u. En inglés, las sílabas sin acento se relajan y casi desaparecen. Si dices “a-BOUT” con una A fuerte, suenas lento y poco natural. Di “ə-BOUT”.</p>
+
+<div class="card">
+  <div class="row"><span class="w"><span class="s">a</span>bout</span><span class="ipa">/əˈbaʊt/</span><button class="play" data-say="about" aria-label="Play about">🔊</button></div>
+  <div class="row"><span class="w">sof<span class="s">a</span></span><span class="ipa">/ˈsoʊfə/</span><button class="play" data-say="sofa" aria-label="Play sofa">🔊</button></div>
+  <div class="row"><span class="w">b<span class="s">a</span>n<span class="s">a</span>n<span class="s">a</span></span><span class="ipa">/bəˈnænə/</span><button class="play" data-say="banana" aria-label="Play banana">🔊</button></div>
+  <div class="row"><span class="w">prob<span class="s">le</span>m</span><span class="ipa">/ˈprɑbləm/</span><button class="play" data-say="problem" aria-label="Play problem">🔊</button></div>
+</div>
+
+<h2>Exercise 1: Find the schwa</h2>
+<p class="sub">Tap the syllable(s) where the schwa hides, then press Check. There can be more than one.</p>
+<div id="ex1"></div>
+
+<h2>Exercise 2: Which letter?</h2>
+<p class="sub">Press 🔊, then choose the vowel letter that is pronounced /ə/.</p>
+<div id="ex2"></div>
+
+<h2>Exercise 3: Small words go weak</h2>
+<p class="sub">Words like a, the, to, of, and, for, can are weak in a sentence. The gold part is the schwa. Listen, then say it out loud 3 times.</p>
+<div id="ex3"></div>
+
+<h2>Exercise 4: Stress moves, the schwa moves</h2>
+<p class="sub">When the stress changes, a strong vowel becomes a schwa. Listen to both words.</p>
+<div id="ex4"></div>
+
+<h2>Exercise 5: Tongue twisters</h2>
+<p class="sub">Start slow. Keep every schwa short and relaxed. Then speed up.</p>
+<div id="ex5"></div>
+
+<footer><b>ProfGermandario</b> · Pronunciation Lab<br>Audio uses the English voice of your device. This page always teaches in English, whatever language your browser uses.</footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const sh=t=>t.replace(/\*(.+?)\*/g,'<span class="s">$1</span>');
+let voices=[],voice=null,slow=false,right=0,tried=0;
+
+/* ---------- Audio: always English ---------- */
+function loadVoices(){
+  if(!('speechSynthesis' in window)){$('#novoice').hidden=false;return}
+  voices=speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));
+  const sel=$('#voice'),keep=voice&&voice.voiceURI;
+  sel.innerHTML=voices.map((v,i)=>`<option value="${i}">${v.name} (${v.lang})</option>`).join('')||'<option>Default English</option>';
+  const pref=voices.findIndex(v=>keep?v.voiceURI===keep:/en[-_]US/i.test(v.lang));
+  const i=pref>=0?pref:0;sel.value=i;voice=voices[i]||null;
+}
+function say(t){
+  if(!('speechSynthesis' in window)){$('#novoice').hidden=false;return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang=voice?voice.lang:'en-US';
+  if(voice)u.voice=voice;
+  u.rate=slow?.55:.9;
+  speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+$('#voice').onchange=e=>{voice=voices[e.target.value]||null;say('The schwa is everywhere.')};
+$('#slow').onclick=e=>{slow=!slow;e.target.textContent='🐢 Slow audio: '+(slow?'on':'off');e.target.setAttribute('aria-pressed',slow);e.target.classList.toggle('on',slow)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+function score(ok){tried++;if(ok)right++;$('#score').textContent=`Score ${right} / ${tried}`}
+const play=t=>`<button class="play" data-say="${t}" aria-label="Play ${t}">🔊</button>`;
+
+/* ---------- Ex 1: tap the schwa syllables ---------- */
+const E1=[
+ ['about',['a','bout'],[0],'/əˈbaʊt/'],
+ ['banana',['ba','na','na'],[0,2],'/bəˈnænə/'],
+ ['problem',['prob','lem'],[1],'/ˈprɑbləm/'],
+ ['support',['sup','port'],[0],'/səˈpɔrt/'],
+ ['teacher',['teach','er'],[1],'/ˈtitʃər/'],
+ ['computer',['com','pu','ter'],[0,2],'/kəmˈpjutər/'],
+ ['important',['im','por','tant'],[2],'/ɪmˈpɔrtənt/'],
+ ['official',['of','fi','cial'],[0,2],'/əˈfɪʃəl/'],
+ ['doctor',['doc','tor'],[1],'/ˈdɑktər/'],
+ ['lemon',['lem','on'],[1],'/ˈlɛmən/']
+];
+$('#ex1').innerHTML=E1.map((d,i)=>`<div class="card" id="a${i}"><div class="row">${play(d[0])}${d[1].map((s,j)=>`<button class="chip" data-i="${i}" data-j="${j}" aria-pressed="false">${s}</button>`).join('')}<button data-chk="${i}">Check</button><span class="msg" aria-live="polite"></span></div></div>`).join('');
+$('#ex1').addEventListener('click',e=>{
+  const c=e.target.closest('.chip');
+  if(c&&!c.closest('.card').dataset.done){c.classList.toggle('on');c.setAttribute('aria-pressed',c.classList.contains('on'))}
+  const k=e.target.closest('[data-chk]');
+  if(k){
+    const i=+k.dataset.chk,card=$('#a'+i);if(card.dataset.done)return;
+    const pick=[...card.querySelectorAll('.chip')].map((x,j)=>x.classList.contains('on')?j:-1).filter(j=>j>=0);
+    const ok=JSON.stringify(pick)===JSON.stringify(E1[i][2]);
+    card.dataset.done=1;score(ok);
+    card.querySelectorAll('.chip').forEach((x,j)=>{x.classList.remove('on');if(E1[i][2].includes(j))x.classList.add('ok')});
+    card.querySelector('.msg').textContent=ok?'✓ Correct '+E1[i][3]:'✗ Gold = schwa '+E1[i][3];
+    card.querySelector('.msg').style.color=ok?'var(--ok)':'var(--bad)';
+  }
+});
+
+/* ---------- Ex 2: which letter? ---------- */
+const E2=[['sofa','a'],['taken','e'],['pencil','i'],['lemon','o'],['circus','u'],['support','u'],['problem','e'],['button','o'],['family','i'],['again','a'],['listen','e'],['melon','o']];
+$('#ex2').innerHTML=E2.map((d,i)=>`<div class="card" id="b${i}"><div class="row">${play(d[0])}<span class="w">${d[0]}</span>${['a','e','i','o','u'].map(l=>`<button class="chip" data-q="${i}" data-l="${l}">${l}</button>`).join('')}<span class="msg" aria-live="polite"></span></div></div>`).join('');
+$('#ex2').addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]');if(!b)return;
+  const i=+b.dataset.q,card=$('#b'+i);if(card.dataset.done)return;
+  const ok=b.dataset.l===E2[i][1];card.dataset.done=1;score(ok);
+  b.classList.add(ok?'ok':'bad');
+  if(!ok)card.querySelector(`[data-l="${E2[i][1]}"]`).classList.add('ok');
+  const m=card.querySelector('.msg');m.textContent=ok?'✓':'✗ It is “'+E2[i][1]+'”';m.style.color=ok?'var(--ok)':'var(--bad)';
+});
+
+/* ---------- Ex 3: weak words in sentences ---------- */
+const E3=[
+ ['I want to go to the store.','I want *tə* go *tə* *thə* store.'],
+ ['A cup of coffee and a piece of cake.','*ə* cup *əv* coffee *ən* *ə* piece *əv* cake.'],
+ ['What are you going to do about it?','What *ər* you going *tə* do *ə*bout it?'],
+ ['I can help you at the office.','I k*ə*n help you *ət* *thə* office.'],
+ ['She was there for a minute.','She w*ə*z there f*ər* *ə* minute.'],
+ ['Tell me about the problem.','Tell me *ə*bout *thə* prob*lə*m.'],
+ ['The teacher gave a lesson about the government.','*thə* teach*ər* gave *ə* lesson *ə*bout *thə* gov*ər*nm*ə*nt.']
+];
+$('#ex3').innerHTML=E3.map(d=>`<div class="card"><div class="sent">${d[0]}</div><div class="resp">${sh(d[1])}</div><div class="row">${play(d[0])}<button class="tick" aria-pressed="false">☐ I said it 3 times</button></div></div>`).join('');
+$('#ex3').addEventListener('click',e=>{const t=e.target.closest('.tick');if(t){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);t.textContent=(on?'☑':'☐')+' I said it 3 times';t.classList.toggle('ok',on)}});
+
+/* ---------- Ex 4: stress shift ---------- */
+const E4=[['photograph','*PHO*-tə-graph','photography','fə-*TOG*-rə-fee'],['politics','*POL*-ə-tics','political','pə-*LIT*-ə-kəl'],['family','*FAM*-ə-lee','familiar','fə-*MIL*-yər']];
+$('#ex4').innerHTML=E4.map(d=>`<div class="card grid"><div class="row">${play(d[0])}<div><div class="w">${d[0]}</div><div class="ipa">${d[1].replace(/\*(.+?)\*/g,'<b>$1</b>')}</div></div></div><div class="row">${play(d[2])}<div><div class="w">${d[2]}</div><div class="ipa">${d[3].replace(/\*(.+?)\*/g,'<b>$1</b>')}</div></div></div></div>`).join('');
+
+/* ---------- Ex 5: tongue twisters ---------- */
+const E5=['The banana in the cinema was a problem for the tomato seller.','A professor and a doctor talked about a different opinion.','Another tasty sandwich was available at the national festival.','Can a computer understand a sentence about a family?'];
+$('#ex5').innerHTML=E5.map(t=>`<div class="card"><div class="tt">${t}</div><div class="row"><button class="play" data-say="${t}">🔊 Normal</button><button data-slow="${t}">🐢 Slow</button></div></div>`).join('');
+$('#ex5').addEventListener('click',e=>{const b=e.target.closest('[data-slow]');if(b){const p=slow;slow=true;say(b.dataset.slow);slow=p}});
+</script>
+</body>
+</html>
